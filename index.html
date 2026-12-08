@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff8a65">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="mol道場">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>モルモット先生の mol 道場</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Meiryo",sans-serif;background:linear-gradient(160deg,#fff7e6,#e8f4ff);color:#333;font-size:18px;line-height:1.75;min-height:100vh}
+#app{max-width:520px;margin:0 auto;padding:12px 14px 80px}
+h1{font-size:22px;margin:6px 0 2px;text-align:center}
+.top{background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 2px 8px #0001;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.bar{height:12px;background:#eee;border-radius:9px;overflow:hidden;flex:1}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#ffb300,#ff7043);border-radius:9px;transition:.4s}
+.mascot{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.mascot .face{font-size:46px;line-height:1}
+.bubble{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 2px 6px #0001;flex:1;font-size:17px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px #0001;margin:10px 0}
+.grp{font-weight:bold;color:#8d6e63;margin:18px 4px 2px;font-size:16px}
+.stage{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;margin:8px 0}
+.stage .ic{font-size:32px;width:44px;text-align:center}
+.stage .t{font-weight:bold;font-size:18px}
+.stage .s{font-size:14px;color:#777;line-height:1.4}
+.stars{font-size:15px;letter-spacing:1px;white-space:nowrap}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:14px;font-size:19px;font-weight:bold;margin:8px 0;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 #0002}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.b1{background:#ff8a65;color:#fff}.b2{background:#4fc3f7;color:#fff}.b3{background:#81c784;color:#fff}.b4{background:#ba68c8;color:#fff}.b5{background:#ffd54f;color:#5d4000}.b6{background:#4db6ac;color:#fff}.bg{background:#eceff1;color:#455a64}
+.back{background:none;border:none;font-size:16px;color:#1976d2;padding:6px 0;cursor:pointer;font-family:inherit}
+.q{font-size:20px;font-weight:bold;line-height:1.6}
+.ch{display:block;width:100%;text-align:left;background:#f5f9ff;border:3px solid #cfe3ff;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:19px;cursor:pointer;font-family:inherit;color:#333}
+.ch.ok{background:#e8f5e9;border-color:#66bb6a}
+.ch.ng{background:#ffebee;border-color:#ef5350;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.done{background:#f1f8e9;border-left:6px solid #8bc34a;padding:8px 12px;border-radius:10px;margin:6px 0;font-size:16px}
+.ex{background:#fffde7;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
+.ng-msg{background:#ffebee;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
+.ok-msg{background:#e8f5e9;border-radius:12px;padding:12px;margin:8px 0;font-size:17px}
+input.num{font-size:26px;width:100%;padding:10px;border:3px solid #90caf9;border-radius:14px;text-align:center;font-family:inherit}
+input.sm{width:90px;font-size:24px;padding:8px;border:3px solid #90caf9;border-radius:12px;text-align:center}
+.sci{display:flex;align-items:center;justify-content:center;gap:6px;font-size:24px;flex-wrap:wrap}
+.formula{background:#e3f2fd;border-radius:14px;padding:12px;text-align:center;font-size:20px;font-weight:bold;margin:10px 0}
+.big{font-size:44px;text-align:center;margin:4px 0}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:#ddd}.dots i.on{background:#ff8a65}
+table.t{border-collapse:collapse;width:100%;font-size:17px;margin:6px 0}
+table.t td{border:1px solid #ddd;padding:5px;text-align:center}
+.hub{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:center;text-align:center;margin:10px 0;font-size:15px}
+.hub .c{background:#ff8a65;color:#fff;border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;margin:auto}
+.hub .b{background:#e3f2fd;border-radius:12px;padding:8px 4px;font-weight:bold}
+.hub .a{color:#999;font-size:13px}
+.hl{background:#fff176;padding:0 3px;border-radius:4px}
+.red{color:#e53935;font-weight:bold}
+.tag{display:inline-block;background:#ffe0b2;color:#e65100;border-radius:8px;padding:0 8px;font-size:13px;font-weight:bold}
+.word{border-bottom:1px solid #eee;padding:10px 4px}
+.word b{font-size:19px;color:#e65100}
+small{font-size:14px;color:#666}
+.confetti{position:fixed;top:-40px;font-size:28px;animation:fall 1.8s linear forwards;pointer-events:none;z-index:99}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.7}}
+.pitem{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #eee;cursor:pointer;font-size:16px}
+.pitem:last-child{border-bottom:none}
+.combo{color:#ff5722;font-weight:bold}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ====== 保存 ======
+const KEY='molDojo_v2';
+function defState(){return{xp:0,stages:{},print:{},lastDay:'',streak:0,correct:0,best:0}}
+let ST;try{ST=JSON.parse(localStorage.getItem(KEY))||defState()}catch(e){ST=defState()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+function dstr(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function touchDay(){const t=dstr(new Date());if(ST.lastDay===t)return;const y=new Date();y.setDate(y.getDate()-1);ST.streak=(ST.lastDay===dstr(y))?ST.streak+1:1;ST.lastDay=t;save()}
+function addXP(n){touchDay();ST.xp+=n;save()}
+function sg(id){return ST.stages[id]||(ST.stages[id]={})}
+const LV=['mol見習い','molのたまご','molハンター','molの達人','molマスター','mol博士','伝説のmol使い'];
+const level=()=>Math.floor(ST.xp/150)+1;
+const lvName=()=>LV[Math.min(level()-1,LV.length-1)];
+
+// ====== 道具 ======
+const app=document.getElementById('app');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmt(x){if(!isFinite(x))return'?';return String(Math.round(x*10000)/10000)}
+function g1(x){return Number.isInteger(x)&&x<10?x.toFixed(1):fmt(x)}
+function toSci(v){let e=Math.floor(Math.log10(v)+1e-9);let m=Math.round(v/Math.pow(10,e)*100)/100;if(m>=10){m=Math.round(m/10*100)/100;e++}return{m,e}}
+function mS(m){return Number.isInteger(m)?m.toFixed(1):String(m)}
+function sci(v){const{m,e}=toSci(v);return mS(m)+'×10<sup>'+(e<0?'−'+(-e):e)+'</sup>'}
+const AV='6.0×10<sup>23</sup>';
+const PRAISE=['すごい！🎉','天才か！？✨','その調子！🔥','完ぺき！💯','やるじゃん！😎','いいね〜！👍','できてる！🌟'];
+const OSHII=['おしい！もう1回いこう','だいじょうぶ、ヒントを見てみよう','まちがえるのは練習のうち！','あと少し！'];
+const FACE='🐹';
+
+// ====== 原子・物質データ ======
+const EL={H:{n:'水素',w:1,ws:'1.0'},He:{n:'ヘリウム',w:4,ws:'4.0'},C:{n:'炭素',w:12},N:{n:'窒素',w:14},O:{n:'酸素',w:16},Na:{n:'ナトリウム',w:23},Mg:{n:'マグネシウム',w:24},Al:{n:'アルミニウム',w:27},S:{n:'硫黄',w:32},Cl:{n:'塩素',w:35.5},Ca:{n:'カルシウム',w:40},Cu:{n:'銅',w:64}};
+const ews=e=>EL[e].ws||fmt(EL[e].w);
+const S={
+ C:{n:'黒鉛',f:'C',M:12,k:'原子量'},
+ Al:{n:'アルミニウム',f:'Al',M:27,k:'原子量'},
+ H2:{n:'水素',f:'H<sub>2</sub>',M:2,ms:'2.0',gas:1,c:[['H',2]]},
+ He:{n:'ヘリウム',f:'He',M:4,ms:'4.0',gas:1},
+ N2:{n:'窒素',f:'N<sub>2</sub>',M:28,gas:1,c:[['N',2]]},
+ O2:{n:'酸素',f:'O<sub>2</sub>',M:32,gas:1,c:[['O',2]]},
+ O3:{n:'オゾン',f:'O<sub>3</sub>',M:48,gas:1,c:[['O',3]]},
+ H2O:{n:'水',f:'H<sub>2</sub>O',M:18,c:[['H',2],['O',1]]},
+ NH3:{n:'アンモニア',f:'NH<sub>3</sub>',M:17,gas:1,c:[['N',1],['H',3]]},
+ CH4:{n:'メタン',f:'CH<sub>4</sub>',M:16,gas:1,c:[['C',1],['H',4]]},
+ CO2:{n:'二酸化炭素',f:'CO<sub>2</sub>',M:44,gas:1,c:[['C',1],['O',2]]},
+ NO2:{n:'二酸化窒素',f:'NO<sub>2</sub>',M:46,gas:1,c:[['N',1],['O',2]]},
+ H2S:{n:'硫化水素',f:'H<sub>2</sub>S',M:34,gas:1,c:[['H',2],['S',1]]},
+ C2H6:{n:'エタン',f:'C<sub>2</sub>H<sub>6</sub>',M:30,gas:1,c:[['C',2],['H',6]]},
+ C3H8:{n:'プロパン',f:'C<sub>3</sub>H<sub>8</sub>',M:44,gas:1,c:[['C',3],['H',8]]},
+ Glc:{n:'グルコース',f:'C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>',M:180,c:[['C',6],['H',12],['O',6]]},
+ NaCl:{n:'塩化ナトリウム',f:'NaCl',M:58.5,k:'式量',c:[['Na',1],['Cl',1]],ion:1},
+ MgCl2:{n:'塩化マグネシウム',f:'MgCl<sub>2</sub>',M:95,k:'式量',c:[['Mg',1],['Cl',2]],ion:1},
+ CaCl2:{n:'塩化カルシウム',f:'CaCl<sub>2</sub>',M:111,k:'式量',c:[['Ca',1],['Cl',2]],ion:1},
+ AlS:{n:'硫酸アルミニウム',f:'Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>',M:342,k:'式量'},
+ Cu:{n:'硫酸銅(Ⅱ)五水和物',f:'CuSO<sub>4</sub>・5H<sub>2</sub>O',M:250,k:'式量'}
+};
+const dM=s=>s.ms||fmt(s.M);
+const kd=s=>s.k||'分子量';
+const nm=s=>`${s.n} ${s.f}（${kd(s)} ${dM(s)}）`;
+const GAS=Object.keys(S).filter(k=>S[k].gas);
+const ALL=Object.keys(S);
+const MOLC=Object.keys(S).filter(k=>S[k].c&&!S[k].ion);
+const what0=(k)=>k==='Al'?'アルミニウム原子 Al':k==='C'?'炭素原子 C':`${S[k].n}分子 ${S[k].f}`;
+// 中に含まれる粒子
+const PARTS={
+ 'H2O-H':{s:'H2O',a:'水素原子 H',ash:'H',k:2,am:1,ams:'1.0',ak:'原子量'},
+ 'H2O-O':{s:'H2O',a:'酸素原子 O',ash:'O',k:1,am:16,ak:'原子量'},
+ 'H2-H':{s:'H2',a:'水素原子 H',ash:'H',k:2,am:1,ams:'1.0',ak:'原子量'},
+ 'O3-O':{s:'O3',a:'酸素原子 O',ash:'O',k:3,am:16,ak:'原子量'},
+ 'CH4-H':{s:'CH4',a:'水素原子 H',ash:'H',k:4,am:1,ams:'1.0',ak:'原子量'},
+ 'NH3-H':{s:'NH3',a:'水素原子 H',ash:'H',k:3,am:1,ams:'1.0',ak:'原子量'},
+ 'CO2-O':{s:'CO2',a:'酸素原子 O',ash:'O',k:2,am:16,ak:'原子量'},
+ 'C3H8-C':{s:'C3H8',a:'炭素原子 C',ash:'C',k:3,am:12,ak:'原子量'},
+ 'C3H8-H':{s:'C3H8',a:'水素原子 H',ash:'H',k:8,am:1,ams:'1.0',ak:'原子量'},
+ 'Glc-C':{s:'Glc',a:'炭素原子 C',ash:'C',k:6,am:12,ak:'原子量'},
+ 'Glc-H':{s:'Glc',a:'水素原子 H',ash:'H',k:12,am:1,ams:'1.0',ak:'原子量'},
+ 'NaCl-Na':{s:'NaCl',a:'ナトリウムイオン Na<sup>+</sup>',ash:'Na<sup>+</sup>',k:1,am:23,ak:'式量'},
+ 'MgCl2-Cl':{s:'MgCl2',a:'塩化物イオン Cl<sup>−</sup>',ash:'Cl<sup>−</sup>',k:2,am:35.5,ak:'式量'},
+ 'CaCl2-Cl':{s:'CaCl2',a:'塩化物イオン Cl<sup>−</sup>',ash:'Cl<sup>−</sup>',k:2,am:35.5,ak:'式量'},
+ 'AlS-SO4':{s:'AlS',a:'硫酸イオン SO<sub>4</sub><sup>2−</sup>',ash:'SO<sub>4</sub><sup>2−</sup>',k:3,am:96,ak:'式量',h:'( SO<sub>4</sub> ) の右下の 3 ＝ SO<sub>4</sub> のまとまりが3つ'},
+ 'Cu-H2O':{s:'Cu',a:'水分子 H<sub>2</sub>O',ash:'H<sub>2</sub>O',k:5,am:18,ak:'分子量',h:'「・5H<sub>2</sub>O」の前の大きい 5 ＝ 水が5個くっついている'}
+};
+function partHint(p){const s=S[p.s];if(p.h)return p.h;return p.k===1?`${p.ash} の右下に数字がない ＝ 1個`:`${s.f} の ${p.ash.replace(/<sup>.*<\/sup>/,'')} の右下の小さい数字が ${p.k}`}
+const NN=[0.1,0.2,0.25,0.5,0.75,1.5,2,2.5,3,4,5];
+function niceN(M){const c=NN.filter(n=>Math.abs(n*M*10-Math.round(n*M*10))<1e-9);return pick(c)}
+
+// ====== ステップ ======
+function uniq(arr,ok){const seen=new Set([ok]);const r=[];for(const a of arr){if(!seen.has(a)){seen.add(a);r.push(a)}}return r}
+function st(ask,ok,wr,ex){return{ask,ok,ch:shuffle([ok,...uniq(wr,ok).slice(0,3)]),ex}}
+function numW(c,u){return uniq([c*2,c/2,c*10,c/10,c+1].filter(x=>x>0).map(x=>fmt(x)+u),fmt(c)+u)}
+function sciW(v,u){return uniq([v*10,v/10,v*2,v/2].map(x=>sci(x)+u),sci(v)+u)}
+const ST_DIV=(from,to)=>st(`${from} → ${to} にするには？`,'÷ わる',['× かける'],to==='mol'?'mol に「する」ときは わる。「持っている量 ÷ 1パックぶん ＝ 何パックか」':'');
+const ST_MUL=(from,to)=>st(`${from} → ${to} にするには？`,'× かける',['÷ わる'],'mol から「出る」ときは かける。「1パックぶん × パックの数」');
+const ST_MM=s=>st(`まず「1mol（1パック）の重さ」は？<br><small>問題の（${kd(s)} ${dM(s)}）の数字を見よう</small>`,`${dM(s)} g/mol`,['22.4 g/mol',`${AV} g/mol`],`${kd(s)}の数字に「g/mol」をつけるだけ！<br>g/mol ＝「1molあたり何g」という意味`);
+const ST_22=()=>st('気体 1mol（1パック）の体積は？<br><small>（0℃・1.013×10<sup>5</sup>Pa のとき）</small>','22.4 L',['6.0 L','1.0 L','12 L'],'気体なら、どの種類でも 1mol ＝ 22.4L！');
+const ST_AV=()=>st('1mol（1パック）の中に、粒は何個？',AV+' 個',['22.4 個','12 個','1000 個'],'1mol ＝ 粒が 6.0×10<sup>23</sup>個。これが「1パック」');
+
+// ---- 化学のことば
+function sWord(){const t=pick([0,0,1,2]);
+ if(t===2){const e=pick(['H','O','C','N','Na','Cl','Al','Cu','S','Mg','Ca']),ok=EL[e].n,wr=shuffle(Object.keys(EL).filter(x=>x!==e)).slice(0,3).map(x=>EL[x].n);
+  return{q:`元素記号「<b>${e}</b>」は 何という原子？`,steps:[st(`「${e}」の原子の名前は？`,ok,wr,`${e} ＝ ${ok}。表を見て少しずつ覚えればOK`)],ans:{t:'ch',ok,opts:shuffle([ok,...wr])},sol:`${e} ＝ <b>${ok}</b>`}}
+ const k=pick(MOLC.concat(['NaCl','MgCl2','CaCl2'])),s=S[k];
+ if(t===0){const[e,c]=pick(s.c);return{q:`化学式 <b>${s.f}</b>（${s.n}）の中に、${EL[e].n}原子 <b>${e}</b> は何個ある？`,
+  steps:[st(`見るのは どこ？`,`${e} の右下の小さい数字`,[`${e} の左の数字`,'化学式の文字の数'],'右下の小さい数字 ＝ その原子の数'),
+   st(`${e} の右下の数字は？`,c===1?'数字なし → 1個':c+' 個',[c===1?'0個':'1個',(c+1)+' 個',c===1?'2個':'数字なし → 1個'],c===1?'数字が書いてないときは「1個」という意味':'')],
+  ans:{t:'num',v:c,u:'個'},sol:`${s.f} の ${e} → <b>${c} 個</b>`}}
+ const tot=s.c.reduce((a,x)=>a+x[1],0),txt=s.c.map(x=>`${x[0]} が${x[1]}個`).join('、');
+ if(s.ion)return sWord();
+ return{q:`${s.n}分子 <b>${s.f}</b> 1個の中に、原子は全部で何個ある？`,
+  steps:[st('中身は？',txt,[s.c.map(x=>`${x[0]} が${x[1]+1}個`).join('、'),s.c.map(x=>`${x[0]} が1個`).join('、')],'数字なし ＝ 1個'),
+   st('全部たすと？',tot+' 個',[(tot+1)+' 個',s.c.length+' 個',(tot*2)+' 個'],s.c.map(x=>x[1]).join(' ＋ ')+' ＝ '+tot)],
+  ans:{t:'num',v:tot,u:'個'},sol:`${txt} → 合計 <b>${tot} 個</b>`}}
+// ---- 分子量
+function mw(k){const s=S[k],c=s.c,txt=c.map(x=>`${EL[x[0]].n} ${x[0]} が${x[1]}個`).join('、'),aw=c.map(x=>`${x[0]}=${ews(x[0])}`).join(', ');
+ const expr=c.map(x=>`${ews(x[0])}×${x[1]}`).join(' ＋ ');const steps=[
+  st(`${s.f} の中身は？`,txt,[c.map(x=>`${EL[x[0]].n} ${x[0]} が${x[1]===1?2:1}個`).join('、'),c.map(x=>`${EL[x[0]].n} ${x[0]} が${x[1]+1}個`).join('、')],'右下の小さい数字 ＝ 個数（数字なし＝1個）')];
+ c.forEach(([e,n])=>{const sub=EL[e].w*n;steps.push(st(`${e} の部分：原子量 ${ews(e)} が ${n}個。<br>${ews(e)} × ${n} ＝ ？`,fmt(sub),[fmt(EL[e].w+n),fmt(sub*2),fmt(EL[e].w)],`1個ぶんの重さくらべの数字 × 個数`))});
+ steps.push(st('全部たすと？',fmt(s.M),[fmt(c.reduce((a,x)=>a+EL[x[0]].w,0)),fmt(s.M+1),fmt(s.M*2)],`${c.map(x=>fmt(EL[x[0]].w*x[1])).join(' ＋ ')} ＝ ${fmt(s.M)}`));
+ return{q:`${s.n} <b>${s.f}</b> の${kd(s)}はいくつ？<br><small>（原子量 ${aw}）</small>`,steps,ans:{t:'num',v:s.M,u:''},sol:`${expr} ＝ <b>${fmt(s.M)}</b>`}}
+function rMW(){return mw(pick(MOLC.concat(['NaCl','MgCl2','CaCl2'])))}
+
+// ---- 個数 ↔ mol
+function stepsCountToMol(v){const k=v/1e23,n=v/6e23,{e}=toSci(v);const st3=e===23?st(`10 の右上の数字（肩）が どちらも 23 でそろっている！<br>そのまま進んでOK。<br><small>${sci(v)} ÷ ${AV}</small>`,'OK！前の数だけ計算する',['肩の数字もわり算する'],'肩がそろっていたら、10<sup>23</sup> どうしは消える')
+  :st(`10 の右上の数字（肩）を 23 にそろえると？<br><small>${sci(v)} は…</small>`,`${fmt(k)}×10<sup>23</sup>`,[`${fmt(k*10)}×10<sup>23</sup>`,`${fmt(k/10)}×10<sup>23</sup>`],e>23?'肩を1へらしたら、前の数を10倍（10円玉30枚 ＝ 100円玉3枚 と同じ）':'肩を1ふやしたら、前の数を10分の1');
+ return[ST_AV(),ST_DIV('個数','mol'),st3,st(`前の数だけで計算！<br>${fmt(k)} ÷ 6.0 ＝ ？`,fmt(n)+' mol',numW(n,' mol'),`たしかめ：6.0 × ${fmt(n)} ＝ ${fmt(k)} ✔`)]}
+function stepsMolToCount(n,ns){const p=n*6,v=n*6e23;ns=ns||fmt(n);const{m}=toSci(v);
+ let how=p>=10?'前の数が10以上 → 小数点を左へ1つ、肩を ＋1':p<1?'前の数が1より小さい → 1〜10になるまで小数点を右へ動かし、動かした数だけ肩を へらす':'前の数が1〜10の間なので、そのままでOK';
+ return[ST_AV(),ST_MUL('mol','個数'),
+ st(`前の数どうしをかける：${ns} × 6.0 ＝ ？`,fmt(p),[fmt(p*10),fmt(p/10),fmt(n+6)],`だから ${fmt(p)}×10<sup>23</sup> 個`),
+ st(`${fmt(p)}×10<sup>23</sup> を、前の数が1〜10になるように整えると？`,sci(v)+' 個',sciW(v,' 個'),how)]}
+function countToMol(sk,v){const n=v/6e23;return{q:`${sci(v)} 個の${what0(sk)}は何 mol？`,steps:stepsCountToMol(v),ans:{t:'num',v:n,u:'mol'},sol:`${sci(v)} ÷ ${AV} ＝ <b>${fmt(n)} mol</b>`}}
+function molToCount(sk,n,ns){const s=S[sk],v=n*6e23;ns=ns||fmt(n);return{q:`${ns} mol の${s.n} ${s.f} に含まれる ${what0(sk)} の数は何個？`,steps:stepsMolToCount(n,ns),ans:{t:'sci',v,u:'個'},sol:`${AV} × ${ns} ＝ <b>${sci(v)} 個</b>`}}
+// ---- 中の粒子（mol・個数）
+function partMol(pk,n,ns){const p=PARTS[pk],s=S[p.s],na=n*p.k;ns=ns||fmt(n);return{q:`${ns} mol の${s.n} ${s.f} に含まれる ${p.a} は何 mol？`,
+ steps:[st(`${s.f} 1個の中に ${p.ash} は何個？`,p.k+' 個',[(p.k+1)+' 個',p.k===1?'2 個':'1 個',(p.k*2)+' 個'],partHint(p)),
+  st(`1個の中に${p.k}個 → 1molの中には？`,p.k+' mol',['1 mol',(p.k+1)+' mol'],'自転車1台にタイヤ2個なら、自転車1パックにタイヤ2パック'),
+  st(`${p.ash} は何 mol？<br><small>${ns} × ${p.k}</small>`,fmt(na)+' mol',numW(na,' mol'),'')],
+ ans:{t:'num',v:na,u:'mol'},sol:`${ns} mol × ${p.k} ＝ <b>${fmt(na)} mol</b>`}}
+function partCount(pk,n,ns){const p=PARTS[pk],s=S[p.s],na=n*p.k,v=na*6e23;ns=ns||fmt(n);return{q:`${ns} mol の${s.n} ${s.f} に含まれる ${p.a} は何個？`,
+ steps:[st(`${s.f} 1個の中に ${p.ash} は何個？`,p.k+' 個',[(p.k+1)+' 個',p.k===1?'2 個':'1 個',(p.k*2)+' 個'],partHint(p)),
+  st(`まず ${p.ash} の mol：${ns} × ${p.k} ＝ ？`,fmt(na)+' mol',numW(na,' mol'),''),...stepsMolToCount(na).slice(1)],
+ ans:{t:'sci',v,u:'個'},sol:`${ns} × ${p.k} ＝ ${fmt(na)} mol → × ${AV} ＝ <b>${sci(v)} 個</b>`}}
+// ---- g ↔ mol
+function gToMol(sk,ms){const s=S[sk],m=parseFloat(ms),n=m/s.M;return{
+ q:`${ms} g の${nm(s)}は 何 mol？`,
+ steps:[ST_MM(s),ST_DIV('g','mol'),
+  st('式はどれ？',`${ms} ÷ ${dM(s)}`,[`${dM(s)} ÷ ${ms}`,`${ms} × ${dM(s)}`],'持っている重さ ÷ 1パックの重さ'),
+  st('計算すると？',fmt(n)+' mol',numW(n,' mol'),`たしかめ：${dM(s)} × ${fmt(n)} ＝ ${ms} ✔`)],
+ ans:{t:'num',v:n,u:'mol'},sol:`${ms} g ÷ ${dM(s)} g/mol ＝ <b>${fmt(n)} mol</b>`}}
+function molToG(sk,n,ns){const s=S[sk],m=n*s.M;ns=ns||fmt(n);return{
+ q:`${ns} mol の${nm(s)}は 何 g？`,
+ steps:[ST_MM(s),ST_MUL('mol','g'),
+  st('式はどれ？',`${dM(s)} × ${ns}`,[`${dM(s)} ÷ ${ns}`,`${ns} ÷ ${dM(s)}`],'1パックの重さ × パックの数'),
+  st('計算すると？',fmt(m)+' g',numW(m,' g'),`g/mol × mol ＝ g（mol が消える）`)],
+ ans:{t:'num',v:m,u:'g'},sol:`${dM(s)} g/mol × ${ns} mol ＝ <b>${fmt(m)} g</b>`}}
+// ---- 重さと中の粒子
+function atom(pk,ms,mass,mg){const p=PARTS[pk],s=S[p.s];let m=parseFloat(ms);const steps=[];
+ if(mg){steps.push(st(`まず mg を g に。${ms} mg は？`,fmt(m/1000)+' g',[fmt(m*1000)+' g',fmt(m/100)+' g'],'1g ＝ 1000mg だから ÷1000'));m=m/1000}
+ const n=m/s.M,na=n*p.k;
+ steps.push(ST_MM(s));
+ steps.push(st(`${s.f} 全体は何 mol？<br><small>${fmt(m)} ÷ ${dM(s)}</small>`,fmt(n)+' mol',numW(n,' mol'),'まず「まるごと」の mol を出す'));
+ steps.push(st(`${s.f} 1個の中に ${p.ash} は何個？`,p.k+' 個',[(p.k+1)+' 個',p.k===1?'2 個':'1 個',(p.k*2)+' 個'],partHint(p)));
+ steps.push(st(`${p.ash} は何 mol？<br><small>${fmt(n)} × ${p.k}</small>`,fmt(na)+' mol',numW(na,' mol'),`1個に${p.k}個 → 1molに${p.k}mol`));
+ let ans={t:'num',v:na,u:'mol'},q=`${ms} ${mg?'mg':'g'} の${nm(s)}に含まれる ${p.a} は何 mol？`,sol=`${fmt(m)} ÷ ${dM(s)} ＝ ${fmt(n)} mol → × ${p.k} ＝ <b>${fmt(na)} mol</b>`;
+ if(mass){const am=p.ams||fmt(p.am),w=na*p.am;
+  steps.push(st(`${p.ash} 1mol の重さは？`,am+' g/mol',[dM(s)+' g/mol','22.4 g/mol'],`${p.ash} の${p.ak} ${am} に g/mol をつける`));
+  steps.push(st(`${p.ash} の重さは？<br><small>${am} × ${fmt(na)}</small>`,fmt(w)+' g',numW(w,' g'),'1パックの重さ × パックの数'));
+  q=`${ms} ${mg?'mg':'g'} の${nm(s)}に含まれる ${p.a}（${p.ak} ${am}）の質量は何 g？`;ans={t:'num',v:w,u:'g'};sol+=` → × ${am} ＝ <b>${fmt(w)} g</b>`}
+ return{q,steps,ans,sol}}
+// ---- 気体
+function LToMol(sk,vs,mL){const s=S[sk];let V=parseFloat(vs);const steps=[ST_22()];
+ if(mL){steps.push(st(`まず mL を L に。${vs} mL は？`,fmt(V/1000)+' L',[fmt(V*1000)+' L',fmt(V/100)+' L'],'1L ＝ 1000mL だから ÷1000'));V=V/1000}
+ const n=V/22.4;
+ steps.push(ST_DIV('L','mol'));
+ steps.push(st('式はどれ？',`${fmt(V)} ÷ 22.4`,[`22.4 ÷ ${fmt(V)}`,`${fmt(V)} × 22.4`],'持っている体積 ÷ 1パックの体積'));
+ steps.push(st('計算すると？',fmt(n)+' mol',numW(n,' mol'),`たしかめ：22.4 × ${fmt(n)} ＝ ${fmt(V)} ✔`));
+ return{q:`${vs} ${mL?'mL':'L'} の${s.n} ${s.f} は何 mol？`,steps,ans:{t:'num',v:n,u:'mol'},sol:`${fmt(V)} L ÷ 22.4 L/mol ＝ <b>${fmt(n)} mol</b>`}}
+function molToL(sk,n,ns,mL){const s=S[sk],V=22.4*n;ns=ns||fmt(n);const steps=[ST_22(),ST_MUL('mol','L'),
+ st('式はどれ？',`22.4 × ${ns}`,[`22.4 ÷ ${ns}`,`${ns} ÷ 22.4`],'1パックの体積 × パックの数'),
+ st('計算すると？',fmt(V)+' L',numW(V,' L'),'')];
+ let ans={t:'num',v:V,u:'L'},sol=`22.4 L/mol × ${ns} mol ＝ <b>${fmt(V)} L</b>`;
+ if(mL){steps.push(st(`${fmt(V)} L は何 mL？`,fmt(V*1000)+' mL',[fmt(V/1000)+' mL',fmt(V*100)+' mL'],'1L ＝ 1000mL だから ×1000'));ans={t:'num',v:V*1000,u:'mL'};sol=`22.4 × ${ns} ＝ ${fmt(V)} L ＝ <b>${fmt(V*1000)} mL</b>`}
+ return{q:`${ns} mol の${s.n} ${s.f} は何 ${mL?'mL':'L'}？`,steps,ans,sol}}
+// ---- 密度・平均分子量
+function dens(M){const d=M/22.4,r=Math.round(d*100)/100;return{
+ q:`分子量が ${M} の気体の密度［g/L］はいくらか。小数第2位まで求めよ。`,
+ steps:[st('「密度」ってなに？','気体 1L の重さ',['気体 1mol の体積','気体 1g の体積'],'密度［g/L］＝ 1L で何g か'),
+  st('この気体 1mol の重さは？',M+' g',['22.4 g','1 g'],'分子量の数字 ＋ g'),
+  st('式はどれ？',`${M} ÷ 22.4`,[`22.4 ÷ ${M}`,`${M} × 22.4`],'22.4L で ${M}g → 1L だと ÷22.4'.replace('${M}',M)),
+  st('小数第2位まで（第3位を四捨五入）',r.toFixed(2)+' g/L',[(r+0.01).toFixed(2)+' g/L',(r*10).toFixed(1)+' g/L',(r/2).toFixed(2)+' g/L'],`${M} ÷ 22.4 ＝ ${d.toFixed(4)}… → ${r.toFixed(2)}`)],
+ ans:{t:'num',v:r,u:'g/L',tol:0.006},sol:`${M} g/mol ÷ 22.4 L/mol ＝ ${d.toFixed(3)}… ≒ <b>${r.toFixed(2)} g/L</b>`}}
+function MfromD(ds){const d=parseFloat(ds),x=d*22.4,M=Math.round(x);return{
+ q:`ある気体の密度が ${ds} g/L であるとき、この気体の分子量はいくらか。整数値で答えよ。`,
+ steps:[st('密度 × 22.4 を計算すると、何が分かる？','1mol の重さ（＝分子量）',['体積','個数'],'1Lの重さ × 22.4L ＝ 22.4L（＝1mol）の重さ'),
+  st('式はどれ？',`${ds} × 22.4`,[`${ds} ÷ 22.4`,`22.4 ÷ ${ds}`],''),
+  st('整数にすると？',String(M),[String(M+1),String(Math.round(M/10)),String(M*2)],`${ds} × 22.4 ＝ ${fmt(x)} → ${M}`)],
+ ans:{t:'num',v:M,u:'',tol:0.5},sol:`${ds} g/L × 22.4 L/mol ＝ ${fmt(x)} g/mol → 分子量 <b>${M}</b>`}}
+function avg(a,an,ans_,b,bn,bns,ratio,dig){const A=S[a],B=S[b],t=an+bn,v=(A.M*an+B.M*bn)/t,r=dig?Math.round(v*10)/10:Math.round(v);
+ const q=ratio?`${A.n}（分子量${dM(A)}）と${B.n}（分子量${dM(B)}）を物質量の比 ${an}:${bn} で混合した。この混合気体の平均分子量はいくらか。${dig?'小数第1位まで':'整数値で'}求めよ。`
+  :`${ans_} mol の${A.n}（分子量${dM(A)}）と ${bns} mol の${B.n}（分子量${dM(B)}）の混合気体の平均分子量はいくらか。${dig?'小数第1位まで':'整数値で'}求めよ。`;
+ return{q,steps:[st(ratio?'全体を何人（何mol）と考える？':'全部で何 mol？',fmt(t)+(ratio?' 人':' mol'),[fmt(t+1)+(ratio?' 人':' mol'),'2'+(ratio?' 人':' mol')],'テストの平均点と同じ。まず全員の人数'),
+  st(`${A.n}の割合は？`,`${fmt(an)}/${fmt(t)}`,[`${fmt(bn)}/${fmt(t)}`,`1/2`],`${fmt(t)}人のうち${fmt(an)}人が${A.n}`),
+  st('正しい計算は？',`(${dM(A)}×${fmt(an)} ＋ ${dM(B)}×${fmt(bn)}) ÷ ${fmt(t)}`,[`(${dM(A)} ＋ ${dM(B)}) ÷ 2`,`${dM(A)}×${fmt(an)} ＋ ${dM(B)}×${fmt(bn)}`],'「みんなの点数の合計 ÷ 人数」が平均点'),
+  st('答えは？',fmt(r),[fmt(Math.round((A.M+B.M)/2*10)/10),fmt(A.M*an+B.M*bn),fmt(r+1)],`(${fmt(A.M*an)} ＋ ${fmt(B.M*bn)}) ÷ ${fmt(t)} ＝ ${fmt(v)}`)],
+ ans:{t:'num',v:r,u:'',tol:dig?0.06:0.5},sol:`(${dM(A)}×${fmt(an)} ＋ ${dM(B)}×${fmt(bn)}) ÷ ${fmt(t)} ＝ <b>${fmt(r)}</b>`}}
+// ---- 個数と重さ・体積
+function countToG(sk,v){const s=S[sk],n=v/6e23,m=n*s.M;return{q:`${sci(v)} 個の${nm(s)}は何 g？`,
+ steps:[...stepsCountToMol(v),st(`mol → g：${dM(s)} × ${fmt(n)} ＝ ？`,fmt(m)+' g',numW(m,' g'),'1パックの重さ × パックの数')],
+ ans:{t:'num',v:m,u:'g'},sol:`${sci(v)} ÷ ${AV} ＝ ${fmt(n)} mol → × ${dM(s)} ＝ <b>${fmt(m)} g</b>`}}
+function gToCount(sk,ms,pk){const s=S[sk],m=parseFloat(ms),n=m/s.M;let nn=n,steps=[st(`まず mol にしよう：${ms} ÷ ${dM(s)} ＝ ？`,fmt(n)+' mol',numW(n,' mol'),'持っている重さ ÷ 1パックの重さ')];
+ let what=what0(sk),sol=`${ms} ÷ ${dM(s)} ＝ ${fmt(n)} mol`;
+ if(pk){const p=PARTS[pk];nn=n*p.k;what=p.a;steps.push(st(`${s.f} 1個に ${p.ash} は${p.k}個。${p.ash} は何 mol？`,fmt(nn)+' mol',numW(nn,' mol'),`× ${p.k}`));sol+=` → ×${p.k} ＝ ${fmt(nn)} mol`}
+ const v=nn*6e23;steps.push(...stepsMolToCount(nn).slice(1));sol+=` → × ${AV} ＝ <b>${sci(v)} 個</b>`;
+ return{q:`${ms} g の${nm(s)}に含まれる ${what} の数は何個？`,steps,ans:{t:'sci',v,u:'個'},sol}}
+function countToL(sk,v){const s=S[sk],n=v/6e23,V=n*22.4;return{q:`${sci(v)} 個の${s.n} ${s.f} は何 L？`,
+ steps:[...stepsCountToMol(v),st(`mol → L：22.4 × ${fmt(n)} ＝ ？`,fmt(V)+' L',numW(V,' L'),'気体 1mol ＝ 22.4L')],
+ ans:{t:'num',v:V,u:'L'},sol:`${sci(v)} ÷ ${AV} ＝ ${fmt(n)} mol → × 22.4 ＝ <b>${fmt(V)} L</b>`}}
+function LToCount(sk,vs){const s=S[sk],V=parseFloat(vs),n=V/22.4,v=n*6e23;return{q:`${vs} L の${s.n} ${s.f} に含まれる ${s.n}分子 ${s.f} は何個？`,
+ steps:[ST_22(),st(`まず mol にしよう：${vs} ÷ 22.4 ＝ ？`,fmt(n)+' mol',numW(n,' mol'),'持っている体積 ÷ 22.4'),...stepsMolToCount(n).slice(1)],
+ ans:{t:'sci',v,u:'個'},sol:`${vs} ÷ 22.4 ＝ ${fmt(n)} mol → × ${AV} ＝ <b>${sci(v)} 個</b>`}}
+function gToL(sk,ms){const s=S[sk],m=parseFloat(ms),n=m/s.M,V=n*22.4;return{q:`${ms} g の${nm(s)}の体積は何 L？`,
+ steps:[ST_MM(s),st(`まず mol にしよう：${ms} ÷ ${dM(s)} ＝ ？`,fmt(n)+' mol',numW(n,' mol'),'持っている重さ ÷ 1パックの重さ'),ST_22(),st(`mol → L：22.4 × ${fmt(n)} ＝ ？`,fmt(V)+' L',numW(V,' L'),'')],
+ ans:{t:'num',v:V,u:'L'},sol:`${ms} ÷ ${dM(s)} ＝ ${fmt(n)} mol → × 22.4 ＝ <b>${fmt(V)} L</b>`}}
+function LToG(sk,vs){const s=S[sk],V=parseFloat(vs),n=V/22.4,m=n*s.M;return{q:`${vs} L の${nm(s)}は何 g？`,
+ steps:[ST_22(),st(`まず mol にしよう：${vs} ÷ 22.4 ＝ ？`,fmt(n)+' mol',numW(n,' mol'),'持っている体積 ÷ 22.4'),ST_MM(s),st(`mol → g：${dM(s)} × ${fmt(n)} ＝ ？`,fmt(m)+' g',numW(m,' g'),'')],
+ ans:{t:'num',v:m,u:'g'},sol:`${vs} ÷ 22.4 ＝ ${fmt(n)} mol → × ${dM(s)} ＝ <b>${fmt(m)} g</b>`}}
+// ---- molってなに
+function s1(){const t=pick([0,1,2,3]);
+ if(t===0){const d=pick([2,3,5,10]);return{q:`えんぴつ ${d} ダースは何本？<br><small>（1ダース＝12本）</small>`,steps:[st('1ダースは何本？','12 本',['10 本','6 本']),st('ダース → 本 は？','× かける',['÷ わる'],'1ダースの本数 × ダースの数'),st('答えは？',(d*12)+' 本',[(d*10)+' 本',(d+12)+' 本'],'mol もこれと同じ考え方！')],ans:{t:'num',v:d*12,u:'本'},sol:`12 × ${d} ＝ <b>${d*12} 本</b>`}}
+ if(t===1){const k=pick(['H2O','CO2','NH3','CH4','N2','O2']),s=S[k];return{q:`${s.n} ${s.f}（分子量 ${dM(s)}）1 mol は何 g？`,steps:[st('1mol（1パック）の重さの出し方は？','分子量の数字に g をつける',['6.0×10<sup>23</sup> をかける','22.4 をかける'],'これだけ！'),st('答えは？',dM(s)+' g',['22.4 g','1 g'],'')],ans:{t:'num',v:s.M,u:'g'},sol:`分子量 ${dM(s)} → 1mol ＝ <b>${dM(s)} g</b>`}}
+ if(t===2){return{q:`粒（分子）が ${AV} 個 集まると 何 mol？`,steps:[ST_AV(),st('答えは？','1 mol',['6 mol','23 mol'],'ちょうど1パックぶん')],ans:{t:'num',v:1,u:'mol'},sol:`粒が ${AV}個 ＝ <b>1 mol</b>`}}
+ const n=pick([2,3,5]);return{q:`えんぴつ ${n*12} 本は何ダース？<br><small>（1ダース＝12本）</small>`,steps:[st('本 → ダース は？','÷ わる',['× かける'],'持っている本数 ÷ 1ダースの本数'),st('答えは？',n+' ダース',[(n*12*12)+' ダース',(n+1)+' ダース'],`${n*12} ÷ 12 ＝ ${n}`)],ans:{t:'num',v:n,u:'ダース'},sol:`${n*12} ÷ 12 ＝ <b>${n} ダース</b>`}}
+
+// ====== ランダム出題 ======
+const BN=[0.1,0.2,0.25,0.4,0.5,1.5,2,2.5,3,4,5];
+function rCountBasic(){const k=pick(['H2','H2O','CO2','NH3','CH4','Al','Glc','O2','N2']);return Math.random()<0.5?countToMol(k,pick(BN)*6e23):molToCount(k,pick(BN))}
+function rPart(){const pk=pick(Object.keys(PARTS)),n=pick(BN);return Math.random()<0.6?partMol(pk,n):partCount(pk,n)}
+function rGtoMol(){const k=pick(ALL),n=niceN(S[k].M);return gToMol(k,g1(n*S[k].M))}
+function rMolToG(){const k=pick(ALL),n=niceN(S[k].M);return molToG(k,n)}
+function rAtom(){const pk=pick(Object.keys(PARTS)),p=PARTS[pk],s=S[p.s],n=niceN(s.M);const mass=!['Cu-H2O','AlS-SO4'].includes(pk)&&Math.random()<0.5;return atom(pk,g1(n*s.M),mass)}
+const GN=[0.1,0.125,0.2,0.25,0.5,0.75,1.5,2,2.5,3];
+function rGas(){const k=pick(GAS),n=pick(GN),r=Math.random();
+ if(r<0.42)return LToMol(k,fmt(22.4*n));if(r<0.84)return molToL(k,n);
+ if(r<0.92){const m=pick([0.01,0.02,0.04,0.05]);return LToMol(k,fmt(22.4*m*1000),true)}return molToL(k,pick([0.01,0.025,0.05]),null,true)}
+function rDens(){const r=Math.random();
+ if(r<0.35)return dens(pick([2,4,16,17,28,32,34,44,46,48,30]));
+ if(r<0.65){const M=pick([4,16,28,32,44,56,64]);let d=Math.round(M/22.4*100)/100;if(Math.round(d*22.4)!==M)d=Math.round(M/22.4*10)/10;return MfromD(fmt(d))}
+ const pairs=[['H2','N2'],['He','CO2'],['CH4','N2'],['N2','O2'],['H2','O2'],['He','N2']],pr=pick(pairs),a=pick([1,2,3,4]);let b=pick([1,2,3]);if(b===a)b=a===1?3:1;
+ return avg(pr[0],a,null,pr[1],b,null,true,true)}
+const CN=[0.1,0.2,0.25,0.5,1.5,2,2.5,3,5];
+function rCount(){const k=pick(['H2','He','N2','O2','H2O','NH3','CH4','CO2','C','Al']),r=Math.random(),M=S[k].M;
+ if(r<0.45){const c=CN.filter(n=>Math.abs(n*M*10-Math.round(n*M*10))<1e-9);return countToG(k,pick(c)*6e23)}
+ if(r<0.85){const n=niceN(M);return gToCount(k,g1(n*M))}
+ const pk=pick(['CH4-H','H2O-H','NH3-H']),s=S[PARTS[pk].s];return gToCount(PARTS[pk].s,g1(niceN(s.M)*s.M),pk)}
+function rMix(){const k=pick(GAS),r=Math.random();
+ if(r<0.25)return countToL(k,pick(CN)*6e23);if(r<0.5)return LToCount(k,fmt(22.4*pick(GN.filter(n=>n!==0.125))));
+ if(r<0.75){const n=niceN(S[k].M);return gToL(k,g1(n*S[k].M))}return LToG(k,fmt(22.4*pick(GN)))}
+
+// ====== プリントの問題 ======
+const PRINT=[
+ {t:'p.8 ① 粒子の数 → 物質量',st:4,it:[()=>countToMol('H2',3e23),()=>countToMol('H2O',1.2e24),()=>countToMol('CO2',6e22),()=>countToMol('Al',4.2e23),()=>countToMol('Glc',3.6e24)]},
+ {t:'p.8 ② 物質量 → 粒子の数',st:4,it:[()=>molToCount('H2',1.5,'1.5'),()=>molToCount('H2O',0.25,'0.25'),()=>molToCount('CO2',0.2,'0.20'),()=>molToCount('Al',3,'3.0'),()=>molToCount('Glc',5,'5.0')]},
+ {t:'p.9 ③ 中の粒子の物質量',st:5,it:[()=>partMol('H2-H',1,'1.0'),()=>partMol('O3-O',1,'1.0'),()=>partMol('NH3-H',4,'4.0'),()=>partMol('CH4-H',0.5,'0.50'),()=>partMol('Glc-C',0.1,'0.10'),()=>partMol('NaCl-Na',2,'2.0'),()=>partMol('AlS-SO4',0.25,'0.25'),()=>partMol('Cu-H2O',0.4,'0.40')]},
+ {t:'p.9 ④ 中の粒子の数',st:5,it:[()=>partCount('H2-H',0.5,'0.50'),()=>partCount('O3-O',0.2,'0.20'),()=>partCount('CH4-H',0.1,'0.10'),()=>partCount('Glc-H',0.001,'1.0×10<sup>−3</sup>'),()=>partCount('AlS-SO4',0.5,'0.50'),()=>partCount('Cu-H2O',0.2,'0.20')]},
+ {t:'p.10 ① 質量 → 物質量',st:6,it:[()=>gToMol('C','6.0'),()=>gToMol('H2','3.0'),()=>gToMol('NH3','5.1'),()=>gToMol('CO2','33'),()=>gToMol('Cu','5.0')]},
+ {t:'p.10 ② 物質量 → 質量',st:7,it:[()=>molToG('C',1,'1.0'),()=>molToG('H2',2,'2.0'),()=>molToG('NH3',0.5,'0.50'),()=>molToG('CO2',1.5,'1.5'),()=>molToG('Cu',0.002,'2.0×10<sup>−3</sup>')]},
+ {t:'p.11 ③ 質量と中の粒子の物質量',st:8,it:[()=>atom('H2O-H','36'),()=>atom('H2-H','2.0'),()=>atom('CH4-H','4.0'),()=>atom('MgCl2-Cl','3.8'),()=>atom('Cu-H2O','7.5')]},
+ {t:'p.11 ④ 質量と中の粒子の質量',st:8,it:[()=>atom('H2O-H','72',true),()=>atom('NH3-H','34',true),()=>atom('C3H8-C','22',true),()=>atom('CaCl2-Cl','222',true,true)]},
+ {t:'p.12 ① 気体の体積 → 物質量',st:9,it:[()=>LToMol('H2','5.60'),()=>LToMol('He','22.4'),()=>LToMol('CH4','2.80'),()=>LToMol('CO2','4.48'),()=>LToMol('O3','896',true)]},
+ {t:'p.12 ② 物質量 → 気体の体積',st:9,it:[()=>molToL('H2',2,'2.00'),()=>molToL('N2',1.5,'1.50'),()=>molToL('NH3',0.5,'0.500'),()=>molToL('CH4',0.75,'0.750'),()=>molToL('O2',0.025,'0.0250',true)]},
+ {t:'p.13 ③ 分子量 → 密度',st:10,it:[()=>dens(28),()=>dens(44),()=>dens(34)]},
+ {t:'p.13 ④ 密度 → 分子量',st:10,it:[()=>MfromD('2.5'),()=>MfromD('0.76')]},
+ {t:'p.13 ⑤ 平均分子量',st:10,it:[()=>avg('H2',3,'3.0','N2',1,'1.0',false,true),()=>avg('He',1.5,'1.5','CO2',0.5,'0.50',false,false),()=>avg('CH4',4,null,'N2',1,null,true,true)]},
+ {t:'p.14 ① 粒子の数と質量',st:11,it:[()=>countToG('H2',3e24),()=>countToG('C',7.2e23),()=>countToG('CO2',1.5e23),()=>countToG('H2O',6e24),()=>countToG('NH3',1.2e24),()=>gToCount('H2','1.0'),()=>gToCount('C','24'),()=>gToCount('CO2','11'),()=>gToCount('H2O','3.6'),()=>gToCount('CH4','8.0','CH4-H')]},
+ {t:'p.15 ② 粒子の数と気体の体積',st:12,it:[()=>countToL('H2',1.5e24),()=>countToL('O2',4.5e23),()=>countToL('N2',1.2e23),()=>countToL('CH4',6e22),()=>LToCount('H2','11.2'),()=>LToCount('NH3','5.6'),()=>LToCount('C2H6','16.8')]},
+ {t:'p.15 ③ 気体の質量と体積',st:12,it:[()=>gToL('N2','7.0'),()=>gToL('CO2','13.2'),()=>gToL('O2','16'),()=>gToL('NO2','6.9'),()=>LToG('N2','11.2'),()=>LToG('He','2.24'),()=>LToG('O2','3.36'),()=>LToG('H2S','56')]}
+];
+function printOf(stage){const r=[];PRINT.forEach((sec,si)=>{if(sec.st===stage)sec.it.forEach((f,ii)=>r.push({f,id:si+'-'+ii}))});return r}
+
+// ====== ことば辞典 ======
+const WORDS=[
+ ['原子（げんし）','物をつくっている、いちばん小さい粒。LEGOのブロック1個のようなもの。','H（水素）、O（酸素）、C（炭素）'],
+ ['元素記号（げんそきごう）','原子の種類をあらわすアルファベット。大文字1つ、または大文字＋小文字。','H＝水素、O＝酸素、Na＝ナトリウム'],
+ ['分子（ぶんし）','原子がいくつかくっついた「まとまり」。LEGOのブロックを組み立てた作品。','水分子 H<sub>2</sub>O ＝ H が2個 ＋ O が1個'],
+ ['イオン','電気（＋や−）をもった粒。元素記号の右上に ＋ や − がつく。','Na<sup>+</sup>（ナトリウムイオン）、Cl<sup>−</sup>（塩化物イオン）'],
+ ['化学式（かがくしき）','粒の中身を、元素記号と数字で書いたもの。','H<sub>2</sub>O、CO<sub>2</sub>、NaCl'],
+ ['右下の小さい数字','その原子が何個あるか。1個のときは数字を書かない。','CO<sub>2</sub> → C が1個、O が2個'],
+ ['原子量（げんしりょう）','原子の「重さくらべの数字」。単位はない。問題文に書いてあるので覚えなくてOK。','H＝1.0、C＝12、O＝16'],
+ ['分子量（ぶんしりょう）','分子の中の原子量を、ぜんぶたした数。','H<sub>2</sub>O ＝ 1.0×2 ＋ 16 ＝ 18'],
+ ['式量（しきりょう）','イオンでできた物（NaCl など）の「分子量のようなもの」。計算のしかたは分子量と同じ。','NaCl ＝ 23 ＋ 35.5 ＝ 58.5'],
+ ['mol（モル）','粒を 6.0×10<sup>23</sup>個 ずつまとめた「1パック」の数え方。','粒が 6.0×10<sup>23</sup>個 ＝ 1mol'],
+ ['物質量（ぶっしつりょう）','何 mol（何パック）あるか、ということ。','「物質量を求めよ」＝「何molか求めよ」'],
+ ['アボガドロ定数','1mol（1パック）に入っている粒の数。6.0×10<sup>23</sup>/mol。「/mol」は「1molあたり」という意味。','6.0×10<sup>23</sup>/mol'],
+ ['モル質量','1mol（1パック）の重さ。分子量の数字に g/mol をつけたもの。「g/mol」は「1molあたり何g」。','水 → 18 g/mol'],
+ ['モル体積','気体 1mol の体積。0℃・1.013×10<sup>5</sup>Pa なら、どの気体でも 22.4L。','22.4 L/mol'],
+ ['密度（みつど）','1L あたりの重さ（g/L）。','分子量28の気体 → 28÷22.4＝1.25 g/L'],
+ ['平均分子量','まぜた気体の、分子量の「平均点」。','水素3molと窒素1mol → 8.5'],
+ ['10<sup>23</sup>（肩の数字）','10 の右上の小さい数字は「0が何個つくか」。','10<sup>3</sup>＝1000、6.0×10<sup>23</sup>＝6のあとに0が23個'],
+ ['含まれる（ふくまれる）','中に入っている、ということ。','「水に含まれる水素原子」＝ 水の中に入っている H'],
+ ['構成粒子（こうせいりゅうし）','その物をつくっている中身の粒（原子・分子・イオン）。','NaCl の構成粒子 ＝ Na<sup>+</sup> と Cl<sup>−</sup>'],
+ ['g・mg / L・mL','1g ＝ 1000mg、1L ＝ 1000mL。','222mg ＝ 0.222g'],
+ ['0℃・1.013×10<sup>5</sup>Pa','「温度0℃、ふつうの空気の重さで押されているとき」という条件。気体の問題で出てくる。','この条件なら 1mol ＝ 22.4L']
+];
+
+// ====== ステージ ======
+const HUB=`<div class="hub"><div></div><div class="b">⚖️ 重さ g</div><div></div>
+<div class="b">🔢 粒の数</div><div class="c">mol</div><div class="b">🎈 気体 L</div>
+<div></div><div class="a">どれも mol を<br>通って行き来する</div><div></div></div>`;
+const ELT=`<table class="t"><tr><td><b>H</b> 水素</td><td><b>He</b> ヘリウム</td><td><b>C</b> 炭素</td></tr><tr><td><b>N</b> 窒素</td><td><b>O</b> 酸素</td><td><b>Na</b> ナトリウム</td></tr><tr><td><b>Mg</b> マグネシウム</td><td><b>Al</b> アルミニウム</td><td><b>S</b> 硫黄</td></tr><tr><td><b>Cl</b> 塩素</td><td><b>Ca</b> カルシウム</td><td><b>Cu</b> 銅</td></tr></table>`;
+const STAGES=[
+{id:1,g:'🌱 はじめの一歩（化学のことば）',ic:'🧱',t:'原子・分子・化学式',s:'化学の「ことば」を読めるようにする',gen:sWord,cards:[
+ `<div class="big">🧱</div>身のまわりの物は、ぜんぶ<br><b>目に見えないほど小さい粒</b>でできている。<br><br>この、いちばん小さい粒を<br><span class="hl"><b>原子（げんし）</b></span> という。<br><br>LEGOの<b>ブロック1個</b>のようなもの。`,
+ `原子には <b>種類</b> がある。<br>種類ごとに <b>アルファベットの名前</b>（元素記号）がついている。${ELT}<small>今は全部覚えなくてOK。<br>H・C・N・O の4つだけ、先に覚えよう。</small>`,
+ `<div class="big">🧱+🧱+🧱</div>原子がいくつか <b>くっついたまとまり</b> を<br><span class="hl"><b>分子（ぶんし）</b></span> という。<br><br>LEGOのブロックを組み立てた<b>作品</b>のようなもの。<br><br>例：<b>水の分子</b> ＝ 水素原子 H が <b>2個</b> と<br>　　　酸素原子 O が <b>1個</b> くっついたもの`,
+ `分子の中身を、元素記号と数字で書いたものが<br><span class="hl"><b>化学式（かがくしき）</b></span>。<div class="formula">H<sub class="red">2</sub>O</div>H の右下の小さい <span class="red">2</span> → H が <b>2個</b><br>O には数字がない → O が <b>1個</b><br><br>⚠️ <b>1個のときは「1」を書かない</b> きまり。`,
+ `<b>練習：化学式を読んでみよう</b><table class="t"><tr><td>CO<sub>2</sub></td><td>C が1個、O が2個</td></tr><tr><td>NH<sub>3</sub></td><td>N が1個、H が3個</td></tr><tr><td>CH<sub>4</sub></td><td>C が1個、H が4個</td></tr><tr><td>O<sub>3</sub></td><td>O が3個</td></tr><tr><td>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></td><td>C が6個、H が12個、O が6個</td></tr></table>`,
+ `<b>イオン</b> という粒もある。<br><br>電気（＋や−）をもった粒で、<br>元素記号の <b>右上</b> に ＋ や − がつく。<br><br>Na<sup>+</sup>（ナトリウムイオン）<br>Cl<sup>−</sup>（塩化物イオン）<br><br>食塩 NaCl は、Na<sup>+</sup> と Cl<sup>−</sup> がならんでできている。<br><small>今は「こういう粒もある」でOK！<br>右下＝個数、右上＝電気 と覚えよう。</small>`],
+ why:[{q:'H₂O の「2」は何をあらわしている？',c:['水素原子 H が2個あること','水が2つあること','酸素が2個あること'],a:0,e:'右下の小さい数字は、そのすぐ左の原子の個数。H₂ → H が2個。O には数字がないので1個。'},
+  {q:'原子と分子のちがいは？',c:['原子は1個の粒、分子は原子がくっついたまとまり','同じもの','分子の方が小さい'],a:0,e:'原子はLEGOのブロック1個、分子はブロックを組み立てた作品。水分子は H原子2個と O原子1個の作品。'}]},
+{id:2,g:'🌱 はじめの一歩（化学のことば）',ic:'⚖️',t:'分子量の求め方',s:'原子の「重さくらべの数字」をたす',gen:rMW,cards:[
+ `原子にも <b>重さ</b> がある。<br>でも小さすぎて、g（グラム）ではかるのは大変。<br><br>そこで、原子どうしの<br><span class="hl"><b>重さくらべの数字</b></span> を使う。<br>これを <b>原子量（げんしりょう）</b> という。`,
+ `<b>原子量の例</b><table class="t"><tr><td>H 水素</td><td><b>1.0</b></td></tr><tr><td>C 炭素</td><td><b>12</b></td></tr><tr><td>N 窒素</td><td><b>14</b></td></tr><tr><td>O 酸素</td><td><b>16</b></td></tr><tr><td>Na ナトリウム</td><td><b>23</b></td></tr><tr><td>Cl 塩素</td><td><b>35.5</b></td></tr></table>C の原子1個は、H の原子1個の<b>12倍重い</b>、という意味。<br><br>🙆 <b>問題文に書いてあるので覚えなくてOK！</b><br><small>例：「（原子量 H＝1.0, O＝16）」</small>`,
+ `<div class="big">🧱🧱🧱 → ⚖️</div>LEGO作品の重さ ＝ ブロックの重さの <b>合計</b>。<br><br>分子も同じ！<div class="formula">分子量 ＝ 中の原子量を ぜんぶたす</div>これを <span class="hl"><b>分子量（ぶんしりょう）</b></span> という。`,
+ `<b>例：水 H<sub>2</sub>O の分子量</b><br>（原子量 H＝1.0, O＝16）<br><br>① 中身を読む：H が <b>2個</b>、O が <b>1個</b><br>② H の部分：1.0 × 2 ＝ <b>2</b><br>③ O の部分：16 × 1 ＝ <b>16</b><br>④ たす：2 ＋ 16 ＝ <b>18</b><br><br>水の分子量は <b>18</b>！`,
+ `<b>例：二酸化炭素 CO<sub>2</sub></b><br>（原子量 C＝12, O＝16）<br><br>① C が1個、O が2個<br>② C：12 × 1 ＝ 12<br>③ O：16 × 2 ＝ 32<br>④ 12 ＋ 32 ＝ <b>44</b>`,
+ `<b>式量（しきりょう）</b><br><br>食塩 NaCl のように <b>イオンでできた物</b> は、分子がないので「分子量」とよばず<br><span class="hl"><b>式量</b></span> とよぶ。<br><br>でも計算のしかたは <b>まったく同じ</b>！<br>NaCl ＝ 23 ＋ 35.5 ＝ <b>58.5</b>`,
+ `<b>まとめ</b><br><br>原子量・分子量・式量は、どれも<br><span class="hl">「重さくらべの数字」</span><br><br>このあと、この数字に <b>g</b> をつけると<br>「<b>1mol の重さ</b>」になる、という話が出てくるよ。<br><small>プリントでは「（分子量 18）」のように、答えの数字が先に書いてあることも多い！</small>`],
+ why:[{q:'水 H₂O の分子量が 1.0＋16＝17 ではなく 18 なのはなぜ？',c:['H が2個あるので、1.0を2回たす（1.0×2）から','16がまちがっているから','たまたま'],a:0,e:'H₂O は H が2個。だから H の部分は 1.0×2＝2。それに O の16をたして18。'},
+  {q:'分子量はどうやって求める？',c:['中の原子量を、個数のぶんだけ ぜんぶたす','原子量をかけ算する','元素記号の数をかぞえる'],a:0,e:'LEGO作品の重さは、使ったブロック全部の重さの合計。分子量も、中の原子量の合計。'}]},
+{id:3,g:'🌱 はじめの一歩（化学のことば）',ic:'📦',t:'molってなに？',s:'たくさんの粒を「まとめて数える」',gen:s1,cards:[
+ `<div class="big">✏️✏️✏️</div>えんぴつ <b>12本</b> を<br><b>1ダース</b> とよぶよね。<br><br>たくさんあるものは<br><span class="hl">まとめて数える</span>とラク！`,
+ `<div class="big">💧</div>水や空気は、めちゃくちゃ小さい粒（原子・分子）でできている。<br><br>水1滴の中に、なんと<br>粒（水の分子）が<br><b>約 1,700,000,000,000,000,000,000 個</b>！<br><br>…こんなの数えられない😵`,
+ `<div class="big">📦</div>だから化学では<div class="formula">粒 ${AV} 個 ＝ <span style="color:#e64a19">1 mol</span></div>と決めて、粒を <b>ひとまとめ</b> にして数える。<br><br>mol（モル）は、粒の<span class="hl">「1パック」</span>みたいなもの！<br>えんぴつの「ダース」と同じ。`,
+ `<b>6.0×10<sup>23</sup></b> の読み方<br><br>10 の右上の小さい数字（<b>肩の数字</b>）は<br>「<b>0が何個つくか</b>」という意味。<br><br>10<sup>3</sup> ＝ 1000（0が3個）<br>10<sup>23</sup> ＝ 1のあとに0が23個<br><br>6.0×10<sup>23</sup> ＝ <small>600000000000000000000000</small><br><br>この数を <b>アボガドロ定数</b> とよぶ。<br><small>（1molに入っている粒の数、という意味）</small>`,
+ `<b>物質量（ぶっしつりょう）</b><br>＝ その物が <b>何 mol あるか</b><br>＝ 粒が <span class="hl">何パックあるか</span><br><br>むずかしい名前だけど、中身はこれだけ！<br><br>例：粒が 6.0×10<sup>23</sup>個 → 1mol<br>　　粒が その3倍 → 3mol`,
+ `<div class="big">⚖️</div><b>1パック（1mol）の重さ</b>は、物によってちがう。<br>でも出し方はカンタン👇<div class="formula">分子量の数字 ＋ g</div>水 H<sub>2</sub>O（分子量18）→ 1molは <b>18g</b><br>CO<sub>2</sub>（分子量44）→ 1molは <b>44g</b><br><small>前のステージで求めた分子量が、ここで役に立つ！</small>`,
+ `今日から使う <b>3つの道</b>👇${HUB}重さ・体積・粒の数、どれも<br><span class="hl">いったん mol にする</span> のが合言葉！`],
+ why:[{q:'なぜ化学では mol を使うの？',c:['粒が小さすぎて数が多すぎるので、まとめて数えるとラクだから','重さを量れないから','英語だから'],a:0,e:'えんぴつを1本ずつではなくダースで数えるのと同じ。粒 6.0×10<sup>23</sup>個を1パック（1mol）にすると、数字が小さくなって計算しやすい。'},
+  {q:'水（分子量18）1molが18gになるのはなぜ？',c:['「分子量の数字＋g」が1molの重さになるように、1molの粒の数が決められているから','水は重いから','分子が18個あるから'],a:0,e:'1molの粒の数（6.0×10<sup>23</sup>）は、ちょうど「分子量の数字＝1molのg」になるように選ばれている。'}]},
+{id:4,g:'📄 プリント p.8〜9',ic:'🔢',t:'粒の数 ↔ mol',s:'6.0×10²³ でわる・かける',gen:rCountBasic,cards:[
+ `<div class="formula">1 mol ＝ 粒 ${AV} 個</div>えんぴつで考えると…<br>・36本 は何ダース？ → 36 <b>÷</b> 12 ＝ 3ダース<br>・3ダース は何本？ → 12 <b>×</b> 3 ＝ 36本<br><br>mol も <b>まったく同じ</b>！`,
+ `<b>粒の数 → mol</b>（わる）<div class="formula">粒の数 ÷ 6.0×10<sup>23</sup> ＝ mol</div><b>mol → 粒の数</b>（かける）<div class="formula">6.0×10<sup>23</sup> × mol ＝ 粒の数</div>`,
+ `<b>10<sup>23</sup> の計算はこわくない！</b><br><br>3.0×10<sup>23</sup> ÷ 6.0×10<sup>23</sup><br><br>肩の数字が <b>どちらも23</b> なら<br>10<sup>23</sup> の部分は <span class="hl">消える</span>。<br><br>前の数だけ計算：3.0 ÷ 6.0 ＝ <b>0.5 mol</b>`,
+ `<b>肩の数字がちがうとき</b><br><br>1.2×10<sup><span class="red">24</span></sup> → 肩を23にそろえる<br>＝ <b>12</b>×10<sup>23</sup><br><br>前の数を <b>10倍</b> したら、肩を <b>1へらす</b>。<br><small>10円玉12枚 ＝ 120円 ＝ 100円玉1.2枚 と同じで、<br>見た目がちがっても同じ数。</small><br><br>12 ÷ 6.0 ＝ <b>2 mol</b>`,
+ `<b>肩が22のとき</b><br><br>6.0×10<sup>22</sup> ＝ <b>0.6</b>×10<sup>23</sup><br>（肩を1ふやしたら、前の数を10分の1）<br><br>0.6 ÷ 6.0 ＝ <b>0.1 mol</b>`,
+ `<b>mol → 粒の数</b><br><br>1.5mol は何個？<br>前の数どうしをかける：1.5 × 6.0 ＝ 9.0<br>→ <b>9.0×10<sup>23</sup> 個</b><br><br>3.0mol は？<br>3.0 × 6.0 ＝ 18 → 18×10<sup>23</sup><br>前の数は <b>1〜10</b> にするきまり<br>→ <b>1.8×10<sup>24</sup> 個</b>（小数点を左へ1つ、肩を＋1）`,
+ `<b>答えの入れ方</b><br><br>このアプリでは<br>［ 1.8 ］× 10^［ 24 ］<br>のように <b>2つの箱</b> に入れる。<br><small>18×10²³ と入れても正解になるよ</small>`],
+ why:[{q:'粒の数を mol にするとき 6.0×10²³ でわるのはなぜ？',c:['1molが粒6.0×10²³個なので「何パックぶんか」を求めるため','大きすぎるから小さくするため','23がきまりだから'],a:0,e:'えんぴつ36本 ÷ 12本 ＝ 3ダース と同じ。持っている数 ÷ 1パックの数 ＝ 何パックか。'},
+  {q:'12×10²³ と 1.2×10²⁴ が同じ数なのはなぜ？',c:['前の数を10でわったぶん、10を1回多くかけているから','どちらも12だから','ちがう数'],a:0,e:'12×10²³ ＝ 1.2×10×10²³ ＝ 1.2×10²⁴。前で÷10、後ろで×10 なので同じ。'}]},
+{id:5,g:'📄 プリント p.8〜9',ic:'🔍',t:'中の原子を数える',s:'1個に何個 → 1molに何mol',gen:rPart,cards:[
+ `<div class="big">🚲</div>自転車 1台に、タイヤは <b>2個</b>。<br>自転車 <b>10台</b> なら、タイヤは <b>20個</b>。<br><br>水素分子 H<sub>2</sub> 1個に、H原子は <b>2個</b>。<br>水素分子 <b>1mol</b> なら、H原子は <b>2mol</b>！`,
+ `<b>手順</b><br>① 化学式を見て「1個の中に何個？」を読む<br>② それを mol にかける<br><br>例：4.0mol の NH<sub>3</sub> に H は何mol？<br>① NH<sub>3</sub> の H は <b>3個</b><br>② 4.0 × 3 ＝ <b>12 mol</b>`,
+ `<b>イオンでも同じ</b><br><br>NaCl 1個 → Na<sup>+</sup> が <b>1個</b>（数字なし）<br>2.0mol の NaCl → Na<sup>+</sup> は <b>2.0 mol</b>`,
+ `<b>( ) がついている形</b><div class="formula">Al<sub>2</sub>(SO<sub>4</sub>)<sub class="red">3</sub></div>( ) の右下の <span class="red">3</span> ＝<br><b>( ) の中のまとまり SO<sub>4</sub> が3つ</b> という意味。<br><br>→ 硫酸イオン SO<sub>4</sub><sup>2−</sup> は <b>3個</b><br>→ Al は <b>2個</b>`,
+ `<b>「・5H<sub>2</sub>O」の形</b><div class="formula">CuSO<sub>4</sub>・<span class="red">5</span>H<sub>2</sub>O</div>前の大きい <span class="red">5</span> ＝ <b>水 H<sub>2</sub>O が5個</b> くっついている。<br><br>0.40mol → 水は 0.40 × 5 ＝ <b>2.0 mol</b>`,
+ `<b>「何個か」と聞かれたら</b><br><br>mol を出したあと、さらに<br><b>× 6.0×10<sup>23</sup></b>（前のステージと同じ）<br><br>例：0.50mol の H<sub>2</sub> の H原子は何個？<br>① 0.50 × 2 ＝ 1.0 mol<br>② 1.0 × 6.0 ＝ 6.0 → <b>6.0×10<sup>23</sup> 個</b>`],
+ why:[{q:'1.0molの H₂ に H原子が 2.0mol 含まれるのはなぜ？',c:['H₂ 1個に H が2個あるので、1パックの中にも H が2パックぶんあるから','1.0をたしたから','水素は軽いから'],a:0,e:'自転車1台にタイヤ2個 → 自転車1パックにタイヤ2パック。'},
+  {q:'Al₂(SO₄)₃ に SO₄ が3個あるのはなぜ？',c:['( ) の右下の3は「( ) の中のまとまりが3つ」という意味だから','Sが3個だから','Alが3個だから'],a:0,e:'( ) は「まとめて1つ」の記号。その右下の数字は、そのまとまりが何個あるか。'}]},
+{id:6,g:'📄 プリント p.10〜11',ic:'⚖️',t:'重さ → mol',s:'「わる」で何パックか求める',gen:rGtoMol,cards:[
+ `<div class="big">🍙🍙🍙</div>おにぎり <b>1個 100g</b>。<br>持っているのは <b>300g</b>。何個ぶん？<br><br>300 ÷ 100 ＝ <b>3個</b><br><br>かんたんだよね！`,
+ `mol も <b>まったく同じ</b>！<div class="formula">持っている重さ［g］÷ 1molの重さ ＝ mol</div>「1molの重さ」のことを<br><b>モル質量</b>［g/mol］ともいう。<br><small>g/mol ＝「1molあたり何g」という意味</small>`,
+ `<b>1molの重さの見つけ方</b><br><br>問題文：6.0gの黒鉛C<span class="hl">（原子量12）</span><br><br>→ 1molの重さは <b>12 g/mol</b><br><br>（原子量○）（分子量○）（式量○）の<br><b>数字をそのまま使う</b> だけ！`,
+ `<b>例</b>：6.0g の黒鉛 C（原子量12）は何mol？<br><br>① 1molの重さ ＝ 12 g/mol<br>② 重さ → mol は「わる」<br>③ 6.0 ÷ 12 ＝ <b>0.5 mol</b>`,
+ `<b>わり算が苦手なときのコツ</b><br><br>「6.0 ÷ 12」が分からなければ<br><span class="hl">12 × □ ＝ 6.0</span> の □ をさがす！<br><br>12の <b>半分</b> が6 → □ ＝ <b>0.5</b>`,
+ `<b>よく出る答えの形</b><table class="t"><tr><td>持っている重さが…</td><td>答え</td></tr><tr><td>1molと同じ</td><td>1</td></tr><tr><td>半分</td><td>0.5</td></tr><tr><td>4分の1</td><td>0.25</td></tr><tr><td>4分の3</td><td>0.75</td></tr><tr><td>10分の1</td><td>0.1</td></tr><tr><td>1倍半</td><td>1.5</td></tr><tr><td>2倍</td><td>2</td></tr></table>例：33g ÷ 44 → 44の4分の3 → <b>0.75</b>`],
+ why:[{q:'6.0gの黒鉛（原子量12）が0.5molになるのはなぜ？',c:['1molが12gで、6.0gはその半分だから','6.0と12をたすと0.5だから','黒鉛が軽いから'],a:0,e:'「1パック12g」のものが6.0gしかない → 半パック ＝ 0.5mol。'},
+  {q:'重さ → mol のとき「わる」のはなぜ？',c:['持っている重さの中に「1molぶん」がいくつ入っているかを知りたいから','かけると大きくなりすぎるから','そういうルールだから'],a:0,e:'300gのおにぎりの中に100gが何個あるか ＝ 300÷100。持っている量 ÷ 1つぶん ＝ いくつぶん。'}]},
+{id:7,g:'📄 プリント p.10〜11',ic:'🏋️',t:'mol → 重さ',s:'「かける」で重さを出す',gen:rMolToG,cards:[
+ `<div class="big">🍙🍙🍙</div>おにぎり <b>1個 100g</b> が <b>3個</b>。<br>全部で何g？<br><br>100 × 3 ＝ <b>300g</b>`,
+ `mol も同じ！<div class="formula">1molの重さ × mol ＝ 重さ［g］</div>例：2.0mol の水素 H<sub>2</sub>（分子量2.0）<br>2.0 × 2.0 ＝ <b>4.0 g</b>`,
+ `<b>わる？かける？で迷ったら</b><br><br>🎯 mol に <b>する</b> → <span class="hl">わる ÷</span><br>🎯 mol から <b>出る</b> → <span class="hl">かける ×</span><br><br>単位で見ると：<br>g/mol × mol ＝ g（<b>mol が消える</b>）`,
+ `<b>小数のかけ算のコツ</b><br><br>17 × 0.5 ＝ 17の <b>半分</b> ＝ 8.5<br>44 × 1.5 ＝ 44 ＋ 22 ＝ 66<br>250 × 0.002 ＝ 0.5<br><br><small>×0.5は半分、×1.5は「1つと半分」</small>`,
+ `<b>2.0×10<sup>−3</sup></b> ってなに？<br><br>肩がマイナス → <b>小さい数</b><br>2.0×10<sup>−3</sup> ＝ <b>0.002</b><br><small>（小数点を左へ3つ動かす）</small><br><br>250 × 0.002 ＝ <b>0.5 g</b>`],
+ why:[{q:'2.0molの水素（分子量2.0）が4.0gになるのはなぜ？',c:['1molが2.0gで、それが2つぶんあるから','2.0と2.0をたしたから','水素は軽いから'],a:0,e:'1パック2.0g × 2パック ＝ 4.0g。たし算に見えるけど、本当は「かけ算」。'},
+  {q:'mol → g が「かける」になるのはなぜ？',c:['1molぶんの重さが、mol の数だけ集まるから','わると小さくなりすぎるから','g が大きいから'],a:0,e:'1個100gのおにぎり3個 → 100×3。「1つぶん × いくつぶん ＝ 全部」。'}]},
+{id:8,g:'📄 プリント p.10〜11',ic:'🧩',t:'重さと中の粒子',s:'重さ → mol → ×個数',gen:rAtom,cards:[
+ `<b>ステージ5の「中の原子を数える」に、<br>「重さ → mol」が前につくだけ！</b><br><br>① 重さ → mol（わる）<br>② × 1個の中の数<br>③ （重さを聞かれたら）× その原子の原子量`,
+ `<b>例</b>：36gの水（分子量18）の H は何mol？<br><br>① 36 ÷ 18 ＝ 2 mol（水）<br>② H は2個 → 2 × 2 ＝ <b>4 mol</b>`,
+ `<b>例</b>：72gの水の H の重さは？<br><br>① 72 ÷ 18 ＝ 4 mol<br>② 4 × 2 ＝ 8 mol（H）<br>③ H の1molは 1.0g → 8 × 1.0 ＝ <b>8.0 g</b>`,
+ `<b>mg に注意！</b><br><br>1g ＝ <b>1000 mg</b><br>222 mg ＝ <b>0.222 g</b><br><small>（mg → g は ÷1000）</small>`],
+ why:[{q:'36gの水に含まれる H が4molなのはなぜ？',c:['水が2molあり、水1個に H が2個あるから','36を9でわったから','Hは軽いから'],a:0,e:'水1パックに H は2パックぶん入っている。水2パック → H 4パック。'},
+  {q:'CuSO₄・5H₂O 1molに水分子が5mol含まれるのはなぜ？',c:['1つのまとまりに水分子が5個くっついているから','5が大きいから','銅が5個あるから'],a:0,e:'「・5H₂O」は「水が5個ついている」の意味。1個に5個 → 1molに5mol。'}]},
+{id:9,g:'📄 プリント p.12〜13',ic:'🎈',t:'気体の体積',s:'どの気体も 1mol ＝ 22.4L',gen:rGas,cards:[
+ `<div class="big">🎈</div><b>気体</b>（空気のようなもの）なら、種類に関係なく<div class="formula">1 mol ＝ 22.4 L</div><small>（0℃・1.013×10<sup>5</sup>Pa のとき＝「0℃で、ふつうの空気に押されているとき」）</small><br><br>🥛1Lの牛乳パック 約22本ぶん！`,
+ `<b>なぜ種類に関係ないの？</b><br><br>気体の粒は <b>すごく離れて飛びまわっている</b>。<br>粒の大きさより <b>すき間</b> の方がずっと大きいので、<br>粒の数が同じなら、体積も同じになる。<br><small>（これを「アボガドロの法則」という）</small>`,
+ `<b>使う式</b><div class="formula">体積 ÷ 22.4 ＝ mol</div><div class="formula">22.4 × mol ＝ 体積</div>重さのときの「1molの重さ」が<br>「<b>22.4</b>」に変わっただけ！`,
+ `<b>22.4 の「何倍か」で考える</b><table class="t"><tr><td>体積 L</td><td>mol</td></tr><tr><td>44.8</td><td>2</td></tr><tr><td>33.6</td><td>1.5</td></tr><tr><td>22.4</td><td>1</td></tr><tr><td>16.8</td><td>0.75</td></tr><tr><td>11.2</td><td>0.5</td></tr><tr><td>5.6</td><td>0.25</td></tr><tr><td>4.48</td><td>0.2</td></tr><tr><td>2.8</td><td>0.125</td></tr><tr><td>2.24</td><td>0.1</td></tr></table>`,
+ `<b>mL と L</b><br><br>1 L ＝ <b>1000 mL</b><br><br>896 mL ＝ 0.896 L（÷1000）<br>0.56 L ＝ 560 mL（×1000）`],
+ why:[{q:'ヘリウムでも二酸化炭素でも1molが22.4Lなのはなぜ？',c:['気体は粒どうしのすき間がとても大きく、粒の数が同じなら体積も同じになるから','どちらも同じ重さだから','たまたま'],a:0,e:'体育館に10人いても、小学生でも大人でも、ほとんど「すき間」。人数が同じなら、ちらばる広さは同じ。'},
+  {q:'11.2Lの気体が0.5molなのはなぜ？',c:['11.2Lは1molの22.4Lのちょうど半分だから','11.2を2でわったから','気体が軽いから'],a:0,e:'1パック22.4Lの半分しかない → 半パック ＝ 0.5mol。'}]},
+{id:10,g:'📄 プリント p.12〜13',ic:'📊',t:'密度と平均分子量',s:'1Lの重さ／平均点と同じ',gen:rDens,cards:[
+ `<b>密度（みつど）</b> ＝ <span class="hl">1L あたりの重さ</span>［g/L］<br><br>1mol の重さ ＝ 分子量 g<br>1mol の体積 ＝ 22.4 L<br>→ 22.4L で 分子量g なので、1L だと…<div class="formula">密度 ＝ 分子量 ÷ 22.4</div>`,
+ `<b>例</b>：分子量28の気体の密度<br>28 ÷ 22.4 ＝ <b>1.25 g/L</b><br><br>「小数第2位まで」→ 小数第3位を四捨五入<br>44 ÷ 22.4 ＝ 1.964… → <b>1.96</b>`,
+ `<b>逆に、密度から分子量</b><div class="formula">密度 × 22.4 ＝ 分子量</div>例：2.5 g/L × 22.4 ＝ <b>56</b><br><small>1Lの重さ × 22.4L ＝ 1molの重さ</small>`,
+ `<div class="big">📝</div><b>平均分子量 ＝ テストの平均点</b><br><br>2点の人が3人、28点の人が1人。<br>平均点は？<br><br>(2×3 ＋ 28×1) ÷ 4 ＝ 34 ÷ 4 ＝ <b>8.5</b><br><br>これが 水素3mol ＋ 窒素1mol の<b>平均分子量</b>！`,
+ `<b>「比 4:1」も同じ</b><br><br>4人と1人だと思えばOK。<br>メタン16 と 窒素28 を 4:1 なら<br>(16×4 ＋ 28×1) ÷ 5 ＝ 92 ÷ 5 ＝ <b>18.4</b><br><br>⚠️ (16＋28)÷2 は <b>まちがい</b>（人数がちがうから）`],
+ why:[{q:'二酸化炭素（44）が窒素（28）より密度が大きいのはなぜ？',c:['同じ22.4Lに入る粒の数は同じで、1粒が重いから','二酸化炭素の方が粒が多いから','色がちがうから'],a:0,e:'同じ体積なら粒の数は同じ（アボガドロの法則）。だから1粒が重い方が、1Lも重くなる。'},
+  {q:'平均分子量で (2＋28)÷2 としてはダメなのはなぜ？',c:['水素と窒素の「量（人数）」がちがうから','2がたりないから','かけ算を先にするから'],a:0,e:'2点の人3人と28点の人1人の平均は15点じゃない。人数（mol）のぶんだけ点数をかけてから平均する。'}]},
+{id:11,g:'📄 プリント p.14〜15',ic:'🔁',t:'粒の数と重さ',s:'粒の数 → mol → 重さ',gen:rCount,cards:[
+ `<b>ステージ4（粒の数↔mol）と<br>ステージ6・7（重さ↔mol）を つなげるだけ！</b>${HUB}`,
+ `<b>粒の数 → 重さ</b><br><br>3.0×10<sup>24</sup>個の H<sub>2</sub>（分子量2.0）は何g？<br>① 肩をそろえる：30×10<sup>23</sup><br>② 30 ÷ 6.0 ＝ 5 mol<br>③ 2.0 × 5 ＝ <b>10 g</b>`,
+ `<b>重さ → 粒の数</b><br><br>1.0g の H<sub>2</sub>（分子量2.0）の分子は何個？<br>① 1.0 ÷ 2.0 ＝ 0.5 mol<br>② 0.5 × 6.0 ＝ 3.0<br>→ <b>3.0×10<sup>23</sup> 個</b>`],
+ why:[{q:'粒の数から重さを出すとき、まず mol にするのはなぜ？',c:['粒の数と重さは直接つながっておらず、どちらも mol とつながっているから','計算が長い方がいいから','きまりだから'],a:0,e:'「6.0×10²³個 ＝ 1mol ＝ 分子量g」。mol が「通訳」になって、粒の数と重さをつないでいる。'}]},
+{id:12,g:'📄 プリント p.14〜15',ic:'🌉',t:'ミックス問題',s:'mol を通って2段ジャンプ',gen:rMix,cards:[
+ `どんな問題も<br><div class="formula">いったん mol にする！</div>${HUB}`,
+ `<b>例</b>：7.0g の窒素 N<sub>2</sub>（分子量28）は何L？<br><br>① g → mol：7.0 ÷ 28 ＝ 0.25 mol<br>② mol → L：0.25 × 22.4 ＝ <b>5.6 L</b>`,
+ `<b>例</b>：11.2L の水素の分子は何個？<br><br>① L → mol：11.2 ÷ 22.4 ＝ 0.5 mol<br>② mol → 粒の数：0.5 × 6.0 ＝ 3.0<br>→ <b>3.0×10<sup>23</sup> 個</b>`,
+ `<b>迷ったらこの3つ</b><br><br>❶ 分かっているのは？（g？L？個？）<br>❷ 聞かれているのは？<br>❸ mol を通る道を、地図（👆）でたどる<br><br><small>mol に「する」ときは わる、<br>mol から「出る」ときは かける</small>`],
+ why:[{q:'g → L の問題で、まず mol にするのはなぜ？',c:['g と L はどちらも mol とつながっていて、直接はつながっていないから','計算が長いほうがいいから','先生がそう言ったから'],a:0,e:'「重さ」と「体積」の関係は物によってちがう。でも mol を通せば、どちらも決まった数（分子量・22.4）でつながる。'},
+  {q:'mol に「する」ときは わる、mol から「出る」ときは かける になるのはなぜ？',c:['mol ＝ 持っている量 ÷ 1molぶん、持っている量 ＝ 1molぶん × mol だから','わる方がかんたんだから','たまたま'],a:0,e:'mol は「何パックか」。持っている量から何パックかを出すのはわり算、パックの数から量を出すのはかけ算。'}]}
+];
+
+// ====== 画面 ======
+let R=null;
+function confetti(){const e=['🎉','⭐','✨','🎊','💯','🐹'];for(let i=0;i<18;i++){const d=document.createElement('div');d.className='confetti';d.textContent=pick(e);d.style.left=Math.random()*95+'vw';d.style.animationDelay=Math.random()*0.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}}
+function starsOf(id){const g=sg(id);return(g.learn?'⭐':'☆')+(g.guided?'⭐':'☆')+(g.solo?'⭐':'☆')+(g.why?'🏅':'')}
+function homeMsg(){const total=STAGES.reduce((a,s)=>a+(sg(s.id).learn?1:0)+(sg(s.id).guided?1:0)+(sg(s.id).solo?1:0),0);
+ if(ST.xp===0)return'やあ！ぼくは <b>モルモット先生</b>🐹<br>化学がはじめてでも大丈夫。<br>まずは <b>①原子・分子・化学式</b> の <b>📖わかる</b> から！<br>1回5分でOK。わからない言葉は <b>📘ことば辞典</b> へ。';
+ if(total>=STAGES.length*3)return'全ステージ⭐コンプリート！！<br>もう「mol」はキミの味方だ。プリントの問題で仕上げよう！';
+ const nx=STAGES.find(s=>!sg(s.id).solo);return`おかえり！今日も1つだけやってみよう。<br>おすすめは <b>${nx.ic} ${nx.t}</b> だよ。`}
+function home(){R=null;const pct=(ST.xp%150)/150*100;
+ let h=`<h1>🐹 モルモット先生の mol 道場</h1>
+ <div class="top"><div class="row"><b>Lv.${level()} ${lvName()}</b><span>🔥${ST.streak||0}日 ・ ✅${ST.correct}問</span></div>
+ <div class="row" style="margin-top:6px"><div class="bar"><i style="width:${pct}%"></i></div><small>${ST.xp%150}/150</small></div></div>
+ <div class="mascot"><div class="face">${FACE}</div><div class="bubble">${homeMsg()}</div></div>
+ <button class="btn b6" onclick="dict()">📘 ことば辞典</button>`;
+ let lastG='';STAGES.forEach(s=>{if(s.g!==lastG){h+=`<div class="grp">${s.g}</div>`;lastG=s.g}
+  h+=`<div class="card stage" onclick="stageMenu(${s.id})"><div class="ic">${s.ic}</div><div style="flex:1"><div class="t">${s.id}. ${s.t}</div><div class="s">${s.s}</div></div><div class="stars">${starsOf(s.id)}</div></div>`});
+ const pd=Object.keys(ST.print).length,pt=PRINT.reduce((a,s)=>a+s.it.length,0);
+ h+=`<div class="grp">🏁 しあげ</div><button class="btn b5" onclick="printList()">📄 プリントの問題（${pd}/${pt}）</button>
+ <button class="btn b4" onclick="challenge()">🎲 ランダム10問チャレンジ<br><small style="color:#fff">ベスト ${ST.best||0}/10</small></button>
+ <p style="text-align:center"><small>⭐＝わかる ⭐＝いっしょに ⭐＝ひとりで 🏅＝なぜ？</small></p>`;
+ app.innerHTML=h;scrollTo(0,0)}
+function dict(back){let h=`<button class="back" onclick="${back?`stageMenu(${back})`:'home()'}">← もどる</button><h1>📘 ことば辞典</h1><div class="card">`;
+ WORDS.forEach(w=>h+=`<div class="word"><b>${w[0]}</b><br>${w[1]}<br><small>例：${w[2]}</small></div>`);app.innerHTML=h+'</div>';scrollTo(0,0)}
+function stageMenu(id){R=null;const s=STAGES.find(x=>x.id===id),g=sg(id);
+ app.innerHTML=`<button class="back" onclick="home()">← もどる</button>
+ <div class="card" style="text-align:center"><div class="big">${s.ic}</div><b style="font-size:22px">${s.id}. ${s.t}</b><br><small>${s.s}</small><div class="stars" style="font-size:22px">${starsOf(id)}</div></div>
+ <button class="btn b1" onclick="learn(${id},0)">📖 わかる ${g.learn?'✔':''}<br><small style="color:#fff">説明カード（2〜3分）</small></button>
+ <button class="btn b2" onclick="startGuided(${id})">👆 いっしょに解く ${g.guided?'✔':''}<br><small style="color:#fff">タップで1ステップずつ（3問）</small></button>
+ <button class="btn b3" onclick="startSolo(${id})">✏️ ひとりで解く ${g.solo?'✔':''}<br><small style="color:#fff">5問・4問正解で⭐</small></button>
+ <button class="btn b4" onclick="why(${id},0)">🤔 なぜ？クイズ ${g.why?'🏅':''}<br><small style="color:#fff">友だちに説明できるかな</small></button>
+ <button class="btn b6" onclick="dict(${id})">📘 ことば辞典</button>`;scrollTo(0,0)}
+function learn(id,i){const s=STAGES.find(x=>x.id===id),n=s.cards.length;
+ let dots='';for(let k=0;k<n;k++)dots+=`<i class="${k<=i?'on':''}"></i>`;
+ app.innerHTML=`<button class="back" onclick="stageMenu(${id})">← ${s.t}</button><div class="dots">${dots}</div>
+ <div class="card" style="font-size:19px;min-height:300px">${s.cards[i]}</div>
+ <div class="row">${i>0?`<button class="btn bg" style="flex:1" onclick="learn(${id},${i-1})">← まえ</button>`:''}
+ ${i<n-1?`<button class="btn b1" style="flex:2" onclick="learn(${id},${i+1})">つぎ →</button>`:`<button class="btn b3" style="flex:2" onclick="learnDone(${id})">わかった！⭐</button>`}</div>`;scrollTo(0,0)}
+function learnDone(id){const g=sg(id);if(!g.learn){g.learn=1;addXP(20);confetti()}save();
+ app.innerHTML=`<div class="card" style="text-align:center"><div class="big">${FACE}</div><b style="font-size:22px">${pick(PRAISE)}</b><p>説明カードクリア！⭐<br>次は <b>👆いっしょに解く</b> で、<br>タップしながら解いてみよう。</p></div>
+ <button class="btn b2" onclick="startGuided(${id})">👆 いっしょに解く</button><button class="btn bg" onclick="stageMenu(${id})">メニューへ</button>`}
+// ---- いっしょに解く
+function startGuided(id){const s=STAGES.find(x=>x.id===id);R={mode:'g',id,list:[s.gen(),s.gen(),s.gen()],i:0,si:0,done:[],back:()=>stageMenu(id)};renderGuided()}
+function renderGuided(){const p=R.list[R.i],step=p.steps[R.si];
+ let h=`<button class="back" onclick="R.back()">← やめる</button><div class="row"><small>👆 いっしょに解く ${R.i+1}/${R.list.length}</small><small>ステップ ${R.si+1}/${p.steps.length}</small></div>
+ <div class="card"><div class="q">${p.q}</div></div>`;
+ R.done.forEach(d=>h+=`<div class="done">✔ ${d}</div>`);
+ h+=`<div class="card"><div style="font-weight:bold;margin-bottom:4px">${step.ask}</div>`;
+ step.ch.forEach((c,k)=>h+=`<button class="ch" id="c${k}" onclick="gPick(${k})">${c}</button>`);
+ h+=`<div id="fb"></div></div>`;app.innerHTML=h}
+function gPick(k){const p=R.list[R.i],step=p.steps[R.si],c=step.ch[k],el=document.getElementById('c'+k);
+ if(c===step.ok){el.classList.add('ok');document.querySelectorAll('.ch').forEach(b=>b.onclick=null);addXP(3);
+  document.getElementById('fb').innerHTML=`<div class="ok-msg">⭕ ${pick(['正解！','いいね！','そのとおり！'])} ${step.ex?'<br>'+step.ex:''}</div><button class="btn b2" onclick="gNext()">つぎへ →</button>`;
+ }else{el.classList.add('ng');el.onclick=null;document.getElementById('fb').innerHTML=`<div class="ng-msg">🤔 ちがうみたい。${step.ex?'<br>ヒント：'+step.ex:''}<br>もう一回えらんでみよう！</div>`}}
+function gNext(){const p=R.list[R.i];R.done.push(p.steps[R.si].ask.replace(/<br>.*$/,'')+' → <b>'+p.steps[R.si].ok+'</b>');R.si++;
+ if(R.si<p.steps.length)return renderGuided();
+ addXP(10);app.innerHTML=`<div class="card"><div class="q">${p.q}</div><div class="ok-msg" style="font-size:19px">🎉 解けた！<br>${p.sol}</div></div>
+ <div class="mascot"><div class="face">${FACE}</div><div class="bubble">${pick(['ほら、ステップに分ければできる！','この流れをおぼえておこう！','キミ、才能あるかも…！'])}</div></div>
+ <button class="btn b2" onclick="gAfter()">${R.i<R.list.length-1?'つぎの問題 →':'おわり！'}</button>`;confetti()}
+function gAfter(){R.i++;R.si=0;R.done=[];if(R.i<R.list.length)return renderGuided();
+ if(R.id&&!R.print){const g=sg(R.id);if(!g.guided){g.guided=1;addXP(20)}save();
+  app.innerHTML=`<div class="card" style="text-align:center"><div class="big">⭐</div><b style="font-size:22px">いっしょに解くクリア！</b><p>次は <b>✏️ひとりで解く</b> に挑戦！<br>まちがえてもヒントが出るから大丈夫。</p></div>
+  <button class="btn b3" onclick="startSolo(${R.id})">✏️ ひとりで解く</button><button class="btn bg" onclick="stageMenu(${R.id})">メニューへ</button>`;confetti()}else R.back()}
+// ---- ひとりで解く
+function startSolo(id){const s=STAGES.find(x=>x.id===id);const pr=shuffle(printOf(id).filter(x=>!ST.print[x.id])).slice(0,2);
+ const list=[...pr.map(x=>Object.assign(x.f(),{pid:x.id})),...Array.from({length:5-pr.length},()=>s.gen())];
+ R={mode:'s',id,list:shuffle(list),gen:s.gen,i:0,ok:0,combo:0,back:()=>stageMenu(id),title:s.t};newQ()}
+function challenge(){const gens=[rMW,rCountBasic,rPart,rGtoMol,rMolToG,rAtom,rGas,rDens,rCount,rMix];
+ R={mode:'s',id:0,chal:1,list:shuffle(gens.map(g=>g())),i:0,ok:0,combo:0,back:home,title:'ランダム10問'};newQ()}
+function newQ(){R.tries=0;R.cm=false;R.hint=0;renderSolo()}
+function goodStr(p){return p.ans.t==='ch'?p.ans.ok:p.ans.t==='sci'?sci(p.ans.v)+' '+p.ans.u:fmt(p.ans.v)+' '+p.ans.u}
+function renderSolo(){const p=R.list[R.i];
+ let h=`<button class="back" onclick="R.back()">← やめる</button><div class="row"><small>✏️ ${R.title} ${R.i+1}/${R.list.length}</small><small>⭕${R.ok} ${R.combo>=2?'<span class="combo">🔥'+R.combo+'連続</span>':''}</small></div>
+ <div class="card">${p.pid!==undefined?'<span class="tag">📄 プリントと同じ問題</span><br>':''}<div class="q">${p.q}</div></div><div class="card" id="ansArea">`;
+ if(R.cm||p.ans.t==='ch'){const c=p.ans.t==='ch'?shuffle(p.ans.opts):p.ans.t==='sci'?shuffle([goodStr(p),...sciW(p.ans.v,' '+p.ans.u).slice(0,3)]):shuffle([goodStr(p),...numW(p.ans.v,' '+p.ans.u).slice(0,3)]);
+  R.cc=c;h+=`<small>えらんでね</small>`;c.forEach((x,k)=>h+=`<button class="ch" id="c${k}" onclick="sPick(${k})">${x}</button>`)}
+ else if(p.ans.t==='sci'){h+=`<div class="sci"><input class="sm" id="m" inputmode="decimal" placeholder="1.2"> × 10<sup><input class="sm" id="e" inputmode="numeric" placeholder="24" style="width:70px;font-size:20px"></sup> ${p.ans.u}</div><button class="btn b3" onclick="sCheck()">こたえる</button>`}
+ else{h+=`<div class="row"><input class="num" id="a" inputmode="decimal" placeholder="答えの数字"><b style="font-size:20px;white-space:nowrap">${p.ans.u}</b></div><button class="btn b3" onclick="sCheck()">こたえる</button>`}
+ h+=`<div id="hints"></div><div id="fb"></div>${R.cm?'':'<button class="btn bg" onclick="sHint()">💡 ヒント</button>'}</div>`;app.innerHTML=h;
+ for(let k=0;k<R.hint;k++)showHint(k)}
+function showHint(k){const p=R.list[R.i],s=p.steps[k];if(!s)return;document.getElementById('hints').innerHTML+=`<div class="ex">💡 ${s.ask.replace(/<br>/g,' ')}<br>→ <b>${s.ok}</b>${s.ex?'<br><small>'+s.ex+'</small>':''}</div>`}
+function sHint(){const p=R.list[R.i];if(R.hint<p.steps.length-1){showHint(R.hint);R.hint++}else{document.getElementById('hints').innerHTML+=`<div class="ex">あとは最後の1つだけ！がんばれ💪</div>`}}
+function norm(x){return String(x||'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[．。、,]/g,'.').replace(/[ー−－]/g,'-').trim()}
+function sCheck(){const p=R.list[R.i];let ok=false,empty=false;
+ if(p.ans.t==='sci'){const m=parseFloat(norm(document.getElementById('m').value)),e=parseInt(norm(document.getElementById('e').value));if(isNaN(m)||isNaN(e))empty=true;else{const v=m*Math.pow(10,e);ok=Math.abs(v-p.ans.v)/p.ans.v<0.006}}
+ else{const a=parseFloat(norm(document.getElementById('a').value));if(isNaN(a))empty=true;else ok=Math.abs(a-p.ans.v)<=(p.ans.tol||Math.max(1e-6,Math.abs(p.ans.v)*0.005))}
+ if(empty){document.getElementById('fb').innerHTML='<div class="ng-msg">数字を入れてね！</div>';return}
+ judge(ok)}
+function sPick(k){const p=R.list[R.i],c=R.cc[k],good=goodStr(p);document.getElementById('c'+k).classList.add(c===good?'ok':'ng');judge(c===good)}
+function judge(ok){const p=R.list[R.i];R.tries++;
+ if(ok){R.ok++;R.combo++;ST.correct++;addXP(R.tries===1?20:10);if(p.pid!==undefined)ST.print[p.pid]=1;save();
+  document.getElementById('ansArea').innerHTML=`<div class="ok-msg" style="font-size:20px">⭕ ${pick(PRAISE)}${R.combo>=3?'<br><span class="combo">🔥'+R.combo+'連続正解！</span>':''}<br><span style="font-size:17px">${p.sol}</span></div><button class="btn b3" onclick="sNext()">つぎへ →</button>`;if(R.combo>=3||R.tries===1)confetti();return}
+ R.combo=0;const last=p.ans.t==='ch'?2:3;
+ if(R.tries<last){if(R.tries===1){R.hint=Math.max(R.hint,1);renderSolo();document.getElementById('fb').innerHTML=`<div class="ng-msg">🤔 ${pick(OSHII)}<br>ヒントを1つ出したよ👆</div>`;return}
+  R.cm=true;R.hint=Math.max(R.hint,p.steps.length-1);renderSolo();document.getElementById('fb').innerHTML=`<div class="ng-msg">えらぶ問題にしたよ！ヒントを見ながらえらんでみよう</div>`;return}
+ document.getElementById('ansArea').innerHTML=`<div class="ng-msg">今回は答えを見て覚えよう。これも立派な勉強！</div><div class="ex"><b>解き方</b><br>${p.steps.map((s,i)=>`${i+1}. ${s.ask.replace(/<br>/g,' ')} → <b>${s.ok}</b>`).join('<br>')}<br><br>${p.sol}</div>
+ <button class="btn b2" onclick="retrySimilar()">👆 にた問題を「いっしょに」解く</button><button class="btn bg" onclick="sNext()">つぎへ →</button>`}
+function retrySimilar(){const saved=R;const prob=saved.gen?saved.gen():saved.list[saved.i];
+ R={mode:'g',id:0,list:[prob],i:0,si:0,done:[],print:1,back:()=>{R=saved;sNext()}};renderGuided()}
+function sNext(){R.i++;if(R.i<R.list.length)return newQ();
+ if(R.single)return R.back();
+ const n=R.list.length,ok=R.ok;let msg='';
+ if(R.chal){if(ok>(ST.best||0)){ST.best=ok;save()}msg=`ベスト ${ST.best}/10`}
+ else if(ok>=4){const g=sg(R.id);if(!g.solo){g.solo=1;addXP(40)}save();msg='⭐ ひとりで解くクリア！'}
+ else msg='あと少しで⭐！ もう1回やると、もっと解けるはず';
+ app.innerHTML=`<div class="card" style="text-align:center"><div class="big">${ok>=4?'🏆':'💪'}</div><b style="font-size:26px">${ok} / ${n} 問 正解</b><p>${msg}</p></div>
+ <div class="mascot"><div class="face">${FACE}</div><div class="bubble">${ok===n?'全問正解！！これはもう友だちに教えられるレベル！':ok>=4?'すばらしい！ひとりで解けたね。自分を自慢していいよ！':'まちがえた問題こそ、いちばん伸びるチャンス。もう1回いこう！'}</div></div>
+ ${R.id?`<button class="btn b3" onclick="startSolo(${R.id})">もう1回（新しい問題）</button><button class="btn b4" onclick="why(${R.id},0)">🤔 なぜ？クイズ</button><button class="btn bg" onclick="stageMenu(${R.id})">メニューへ</button>`:`<button class="btn b4" onclick="challenge()">もう1回</button><button class="btn bg" onclick="home()">ホームへ</button>`}`;if(ok>=4)confetti();scrollTo(0,0)}
+// ---- なぜ？
+function why(id,i){const s=STAGES.find(x=>x.id===id),w=s.why[i];R={mode:'w',id,i,w,ord:shuffle(w.c.map((_,k)=>k))};
+ let h=`<button class="back" onclick="stageMenu(${id})">← ${s.t}</button><div class="row"><small>🤔 なぜ？クイズ ${i+1}/${s.why.length}</small></div>
+ <div class="card"><div class="q">${w.q}</div></div><div class="card">`;
+ R.ord.forEach(k=>h+=`<button class="ch" id="w${k}" onclick="wPick(${k})">${w.c[k]}</button>`);h+=`<div id="fb"></div></div>`;app.innerHTML=h;scrollTo(0,0)}
+function wPick(k){const{w,id,i}=R,s=STAGES.find(x=>x.id===id);const el=document.getElementById('w'+k);
+ if(k===w.a){el.classList.add('ok');addXP(5);const last=i>=s.why.length-1;
+  document.getElementById('fb').innerHTML=`<div class="ok-msg">⭕ 正解！<br><b>友だちに説明するなら：</b><br>${w.e}</div>
+  <button class="btn b4" onclick="${last?`whyDone(${id})`:`why(${id},${i+1})`}">${last?'おわり 🏅':'つぎへ →'}</button>`}
+ else{el.classList.add('ng');el.onclick=null;document.getElementById('fb').innerHTML='<div class="ng-msg">うーん、ちがうかも。もう一回考えてみよう！</div>'}}
+function whyDone(id){const g=sg(id);if(!g.why){g.why=1;addXP(20)}save();confetti();stageMenu(id)}
+// ---- プリント
+function printList(){R=null;let h=`<button class="back" onclick="home()">← もどる</button><h1>📄 プリントの問題</h1>
+ <div class="mascot"><div class="face">${FACE}</div><div class="bubble">学校のプリントと <b>同じ問題</b> だよ。<br>むずかしかったら「👆」でいっしょに解こう。<br><small>先に、その番号のステージをやると楽！</small></div></div>`;
+ PRINT.forEach((sec,si)=>{h+=`<div class="card" style="padding:6px 4px"><div style="padding:6px 12px;font-weight:bold">${sec.t} <small>→ ステージ${sec.st}</small></div>`;
+  sec.it.forEach((f,ii)=>{const id=si+'-'+ii,d=ST.print[id];h+=`<div class="pitem"><span onclick="printSolo(${si},${ii})" style="flex:1">${d?'✅':'⬜'} (${ii+1}) ${f().q.replace(/<br>.*$/,'').replace(/<[^>]+>/g,'').slice(0,34)}…</span><button class="ch" style="width:auto;margin:0 0 0 6px;padding:4px 10px;font-size:15px" onclick="printGuided(${si},${ii})">👆</button></div>`});h+='</div>'});
+ app.innerHTML=h;scrollTo(0,0)}
+function printSolo(si,ii){const p=PRINT[si].it[ii]();p.pid=si+'-'+ii;R={mode:'s',id:0,single:1,list:[p],i:0,ok:0,combo:0,back:printList,title:PRINT[si].t};newQ()}
+function printGuided(si,ii){const p=PRINT[si].it[ii]();R={mode:'g',id:PRINT[si].st,print:1,list:[p],i:0,si:0,done:[],back:printList};renderGuided()}
+home();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
