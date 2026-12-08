@@ -66,10 +66,26 @@ small{font-size:14px;color:#666}
 .pitem{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #eee;cursor:pointer;font-size:16px}
 .pitem:last-child{border-bottom:none}
 .combo{color:#ff5722;font-weight:bold}
+#memoBtn{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:#ff8a65;color:#fff;border:none;border-radius:999px;padding:13px 20px;font-size:17px;font-weight:bold;box-shadow:0 4px 12px #0003;font-family:inherit;display:none}
+#memo{position:fixed;left:0;right:0;bottom:0;height:58vh;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 16px #0003;z-index:60;display:none;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+#memo.big{height:88vh}
+#memo .mq{font-size:14px;line-height:1.5;padding:8px 12px 6px;max-height:4.8em;overflow-y:auto;border-bottom:1px solid #eee;background:#fffaf0;border-radius:18px 18px 0 0}
+#memo .tools{display:flex;gap:5px;padding:6px 8px}
+#memo .tools button{flex:1;min-height:44px;border:2px solid #ddd;background:#fafafa;border-radius:10px;font-size:13px;font-family:inherit;padding:0 2px;color:#333;line-height:1.2}
+#memo .tools button.on{border-color:#ff8a65;background:#fff3e0;font-weight:bold}
+#memoWrap{flex:1;position:relative;margin:0 8px 8px;border:2px solid #cfe3ff;border-radius:12px;overflow:hidden}
+#memoCv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;background-color:#fff;background-image:linear-gradient(#e3eefc 1px,transparent 1px),linear-gradient(90deg,#e3eefc 1px,transparent 1px);background-size:28px 28px}
+#memoTip{position:absolute;left:0;right:0;top:40%;text-align:center;color:#b0bec5;font-size:17px;pointer-events:none}
+body.memo-open #app{padding-bottom:62vh}
+body.memo-big #app{padding-bottom:92vh}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<button id="memoBtn" onclick="openMemo()">✏️ 計算メモ</button>
+<div id="memo"><div class="mq" id="memoQ"></div>
+<div class="tools"><button id="tPen" class="on" onclick="memoTool('pen')">✏️<br>黒</button><button id="tRed" onclick="memoTool('red')">🖍️<br>赤</button><button id="tEr" onclick="memoTool('er')">🧽<br>消す</button><button onclick="memoUndo()">↩️<br>戻す</button><button onclick="memoClear()">🗑️<br>全部</button><button id="tBig" onclick="memoBig()">⬆️<br>大きく</button><button onclick="closeMemo()">✖️<br>閉じる</button></div>
+<div id="memoWrap"><canvas id="memoCv"></canvas><div id="memoTip">ここに指で筆算を書こう ✏️</div></div></div>
 <script>
 // ====== 保存 ======
 const KEY='molDojo_v2';
@@ -523,7 +539,7 @@ function learnDone(id){const g=sg(id);if(!g.learn){g.learn=1;addXP(20);confetti(
 // ---- いっしょに解く
 function startGuided(id){const s=STAGES.find(x=>x.id===id);R={mode:'g',id,list:[s.gen(),s.gen(),s.gen()],i:0,si:0,done:[],back:()=>stageMenu(id)};renderGuided()}
 function renderGuided(){const p=R.list[R.i],step=p.steps[R.si];
- let h=`<button class="back" onclick="R.back()">← やめる</button><div class="row"><small>👆 いっしょに解く ${R.i+1}/${R.list.length}</small><small>ステップ ${R.si+1}/${p.steps.length}</small></div>
+ let h=`<i id="probScreen"></i><button class="back" onclick="R.back()">← やめる</button><div class="row"><small>👆 いっしょに解く ${R.i+1}/${R.list.length}</small><small>ステップ ${R.si+1}/${p.steps.length}</small></div>
  <div class="card"><div class="q">${p.q}</div></div>`;
  R.done.forEach(d=>h+=`<div class="done">✔ ${d}</div>`);
  h+=`<div class="card"><div style="font-weight:bold;margin-bottom:4px">${step.ask}</div>`;
@@ -551,7 +567,7 @@ function challenge(){const gens=[rMW,rCountBasic,rPart,rGtoMol,rMolToG,rAtom,rGa
 function newQ(){R.tries=0;R.cm=false;R.hint=0;renderSolo()}
 function goodStr(p){return p.ans.t==='ch'?p.ans.ok:p.ans.t==='sci'?sci(p.ans.v)+' '+p.ans.u:fmt(p.ans.v)+' '+p.ans.u}
 function renderSolo(){const p=R.list[R.i];
- let h=`<button class="back" onclick="R.back()">← やめる</button><div class="row"><small>✏️ ${R.title} ${R.i+1}/${R.list.length}</small><small>⭕${R.ok} ${R.combo>=2?'<span class="combo">🔥'+R.combo+'連続</span>':''}</small></div>
+ let h=`<i id="probScreen"></i><button class="back" onclick="R.back()">← やめる</button><div class="row"><small>✏️ ${R.title} ${R.i+1}/${R.list.length}</small><small>⭕${R.ok} ${R.combo>=2?'<span class="combo">🔥'+R.combo+'連続</span>':''}</small></div>
  <div class="card">${p.pid!==undefined?'<span class="tag">📄 プリントと同じ問題</span><br>':''}<div class="q">${p.q}</div></div><div class="card" id="ansArea">`;
  if(R.cm||p.ans.t==='ch'){const c=p.ans.t==='ch'?shuffle(p.ans.opts):p.ans.t==='sci'?shuffle([goodStr(p),...sciW(p.ans.v,' '+p.ans.u).slice(0,3)]):shuffle([goodStr(p),...numW(p.ans.v,' '+p.ans.u).slice(0,3)]);
   R.cc=c;h+=`<small>えらんでね</small>`;c.forEach((x,k)=>h+=`<button class="ch" id="c${k}" onclick="sPick(${k})">${x}</button>`)}
@@ -606,6 +622,34 @@ function printList(){R=null;let h=`<button class="back" onclick="home()">← も
  app.innerHTML=h;scrollTo(0,0)}
 function printSolo(si,ii){const p=PRINT[si].it[ii]();p.pid=si+'-'+ii;R={mode:'s',id:0,single:1,list:[p],i:0,ok:0,combo:0,back:printList,title:PRINT[si].t};newQ()}
 function printGuided(si,ii){const p=PRINT[si].it[ii]();R={mode:'g',id:PRINT[si].st,print:1,list:[p],i:0,si:0,done:[],back:printList};renderGuided()}
+// ====== 計算メモ（指で筆算） ======
+const MEMO={strokes:[],tool:'pen',forP:null,open:false,big:false,cur:null};
+const mcv=document.getElementById('memoCv'),mbtn=document.getElementById('memoBtn'),msheet=document.getElementById('memo');
+function curProb(){return R&&R.list?R.list[R.i]:null}
+function memoSize(){const w=mcv.parentElement,r=window.devicePixelRatio||1;mcv.width=Math.round(w.clientWidth*r);mcv.height=Math.round(w.clientHeight*r);memoDraw()}
+function mstyle(x,s){x.globalCompositeOperation=s.er?'destination-out':'source-over';x.strokeStyle=s.c;x.lineWidth=s.w;x.lineCap='round';x.lineJoin='round'}
+function memoDraw(){const x=mcv.getContext('2d'),r=window.devicePixelRatio||1;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,mcv.width,mcv.height);x.setTransform(r,0,0,r,0,0);
+ MEMO.strokes.forEach(s=>{mstyle(x,s);x.beginPath();s.p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));if(s.p.length===1)x.lineTo(s.p[0][0]+0.1,s.p[0][1]+0.1);x.stroke()});
+ x.globalCompositeOperation='source-over';memoUI()}
+function memoUI(){document.getElementById('memoTip').style.display=MEMO.strokes.length?'none':'block';mbtn.textContent=MEMO.strokes.length?'✏️ 計算メモ（書きかけ）':'✏️ 計算メモ'}
+function mpos(e){const b=mcv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
+mcv.addEventListener('pointerdown',e=>{e.preventDefault();try{mcv.setPointerCapture(e.pointerId)}catch(_){}const t=MEMO.tool;
+ MEMO.cur={c:t==='red'?'#e53935':'#263238',w:t==='er'?26:3,er:t==='er',p:[mpos(e)]};MEMO.strokes.push(MEMO.cur);memoDraw()});
+mcv.addEventListener('pointermove',e=>{if(!MEMO.cur)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+ const x=mcv.getContext('2d'),s=MEMO.cur;mstyle(x,s);x.beginPath();let last=s.p[s.p.length-1];x.moveTo(last[0],last[1]);
+ (evs.length?evs:[e]).forEach(ev=>{const q=mpos(ev);s.p.push(q);x.lineTo(q[0],q[1])});x.stroke();x.globalCompositeOperation='source-over'});
+['pointerup','pointercancel','pointerleave'].forEach(n=>mcv.addEventListener(n,()=>{if(MEMO.cur){MEMO.cur=null;memoUI()}}));
+function memoTool(t){MEMO.tool=t;['tPen','tRed','tEr'].forEach(id=>document.getElementById(id).classList.remove('on'));document.getElementById(t==='pen'?'tPen':t==='red'?'tRed':'tEr').classList.add('on')}
+function memoUndo(){MEMO.strokes.pop();memoDraw()}
+function memoClear(){MEMO.strokes=[];memoDraw()}
+function memoQ(){const p=curProb();document.getElementById('memoQ').innerHTML=p?'📝 '+p.q:''}
+function openMemo(){MEMO.open=true;msheet.style.display='flex';msheet.classList.toggle('big',MEMO.big);document.body.classList.add('memo-open');document.body.classList.toggle('memo-big',MEMO.big);mbtn.style.display='none';memoQ();requestAnimationFrame(memoSize)}
+function closeMemo(){if(!MEMO.open)return;MEMO.open=false;msheet.style.display='none';document.body.classList.remove('memo-open','memo-big');if(document.getElementById('probScreen'))mbtn.style.display='block'}
+function memoBig(){MEMO.big=!MEMO.big;msheet.classList.toggle('big',MEMO.big);document.body.classList.toggle('memo-big',MEMO.big);document.getElementById('tBig').innerHTML=MEMO.big?'⬇️<br>小さく':'⬆️<br>大きく';requestAnimationFrame(memoSize)}
+window.addEventListener('resize',()=>{if(MEMO.open)memoSize()});
+new MutationObserver(()=>{const onProb=!!document.getElementById('probScreen'),p=curProb();
+ if(p!==MEMO.forP){MEMO.forP=p;MEMO.strokes=[];if(MEMO.open)memoDraw();else memoUI()}
+ if(!onProb){closeMemo();mbtn.style.display='none'}else if(MEMO.open)memoQ();else mbtn.style.display='block'}).observe(app,{childList:true});
 home();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
