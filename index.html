@@ -76,6 +76,54 @@ small{font-size:14px;color:#666}
 #memoWrap{flex:1;position:relative;margin:0 8px 8px;border:2px solid #cfe3ff;border-radius:12px;overflow:hidden}
 #memoCv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;background-color:#fff;background-image:linear-gradient(#e3eefc 1px,transparent 1px),linear-gradient(90deg,#e3eefc 1px,transparent 1px);background-size:28px 28px}
 #memoTip{position:absolute;left:0;right:0;top:40%;text-align:center;color:#b0bec5;font-size:17px;pointer-events:none}
+#vid{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100;background:#101826;display:none;flex-direction:column;color:#fff;padding:calc(8px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+.vtop{display:flex;align-items:center;gap:8px}
+.vtop button,.vctl button{background:#ffffff22;color:#fff;border:none;border-radius:12px;min-height:46px;min-width:50px;font-size:17px;font-family:inherit;font-weight:bold;padding:0 10px}
+.vprog{flex:1;height:8px;background:#ffffff33;border-radius:9px;overflow:hidden}.vprog i{display:block;height:100%;width:0;background:#ff5252;transition:.4s}
+.vttl{font-size:13px;color:#ffffffaa;text-align:center;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vstage{flex:1;background:#fffdf7;color:#333;border-radius:16px;margin:8px 0;padding:14px;overflow-y:auto;font-size:18px;line-height:1.7}
+#vsub{min-height:4.4em;max-height:9em;overflow-y:auto;background:#000;border-radius:12px;padding:10px 12px;font-size:21px;line-height:1.5;font-weight:bold;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#vsub sub,#vsub sup{font-size:65%}
+.vctl{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.vctl #vplay{min-width:96px;background:#ff5252;font-size:22px}
+.va{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}.va.on{opacity:1;transform:none}
+.ill{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-end;margin:10px 0}
+.pk{width:64px;height:64px;border:3px solid #ff8a65;border-radius:10px;position:relative;background:#fff;animation:pop .5s both;font-size:11px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.pkf{position:absolute;left:0;right:0;bottom:0;background:#ffccbc}
+.pk span{position:relative;font-weight:bold;padding-bottom:3px;line-height:1.1;text-align:center}
+.pk .pi{position:absolute;top:4px;left:0;right:0;text-align:center;font-size:24px}
+.pk.q{border-style:dashed;font-size:30px;align-items:center;color:#ff8a65}
+.lg{text-align:center;font-size:16px;margin:4px 0}
+@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.15)}to{transform:scale(1)}}
+.balls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+.ball{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:15px;box-shadow:inset -5px -6px 0 #0002;animation:pop .5s both;position:relative;border:2px solid #0002}
+.ball.hi{box-shadow:0 0 0 4px #ffeb3b,inset -5px -6px 0 #0002}
+.ball .bn{position:absolute;top:-10px;right:-6px;background:#ff5252;color:#fff;border-radius:50%;width:22px;height:22px;font-size:12px;display:flex;align-items:center;justify-content:center}
+.ball .bw{position:absolute;bottom:-21px;font-size:12px;color:#555;white-space:nowrap}
+.fbig{font-size:34px;font-weight:bold;text-align:center}
+.bob{display:inline-block;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.pulse{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+.board .bq{font-weight:bold;font-size:18px;background:#e3f2fd;border-radius:12px;padding:8px 10px}
+.board .bd{background:#f1f8e9;border-left:5px solid #8bc34a;border-radius:8px;padding:4px 8px;margin:5px 0;font-size:15px}
+.board .bs{background:#fff3e0;border-radius:12px;padding:10px;margin-top:8px}
+.board .ba{font-size:26px;font-weight:bold;color:#e65100;text-align:center;margin:6px 0}
+.board .bx{font-size:16px;background:#fffde7;border-radius:8px;padding:6px 8px}
+.bigans{font-size:30px;font-weight:bold;text-align:center;color:#e65100;margin:10px 0}
+.dbox{border:3px solid #4fc3f7;border-radius:14px;padding:10px 14px;text-align:center;background:#e1f5fe;font-weight:bold}
+.dsm{border:3px dashed #ff8a65;border-radius:10px;padding:6px 10px;text-align:center;background:#fff3e0;font-weight:bold;animation:pop .6s 1s both}
+.arrowR{font-size:30px;color:#ff8a65;animation:pop .5s .6s both}
+.gasbox{position:relative;width:220px;height:150px;border:3px solid #4fc3f7;border-radius:14px;margin:8px auto;background:#e1f5fe;overflow:hidden}
+.gasbox i{position:absolute;width:14px;height:14px;border-radius:50%;background:#ff7043;animation:fly 3s linear infinite alternate}
+@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(150px,40px)}50%{transform:translate(60px,110px)}75%{transform:translate(170px,90px)}100%{transform:translate(20px,20px)}}
+.ppl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0}
+.ppl span{font-size:30px;animation:pop .5s both;position:relative}
+.ppl b{display:block;font-size:12px;text-align:center;color:#e65100}
+.route{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:center;text-align:center;margin:8px 0;font-size:15px}
+.route .c{background:#ff8a65;color:#fff;border-radius:50%;width:76px;height:76px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;margin:auto}
+.route .b{background:#eceff1;border-radius:12px;padding:8px 4px;font-weight:bold;color:#999}
+.route .b.from{background:#e3f2fd;color:#0d47a1;box-shadow:0 0 0 3px #64b5f6}
+.route .b.to{background:#fff3e0;color:#e65100;box-shadow:0 0 0 3px #ff8a65;animation:pulse 1.2s ease-in-out infinite}
+.vbtn{background:#e53935!important;color:#fff!important}
 body.memo-open #app{padding-bottom:62vh}
 body.memo-big #app{padding-bottom:92vh}
 </style>
@@ -86,6 +134,9 @@ body.memo-big #app{padding-bottom:92vh}
 <div id="memo"><div class="mq" id="memoQ"></div>
 <div class="tools"><button id="tPen" class="on" onclick="memoTool('pen')">✏️<br>黒</button><button id="tRed" onclick="memoTool('red')">🖍️<br>赤</button><button id="tEr" onclick="memoTool('er')">🧽<br>消す</button><button onclick="memoUndo()">↩️<br>戻す</button><button onclick="memoClear()">🗑️<br>全部</button><button id="tBig" onclick="memoBig()">⬆️<br>大きく</button><button onclick="closeMemo()">✖️<br>閉じる</button></div>
 <div id="memoWrap"><canvas id="memoCv"></canvas><div id="memoTip">ここに指で筆算を書こう ✏️</div></div></div>
+<div id="vid"><div class="vtop"><button onclick="vClose()">✖</button><div class="vprog"><i id="vbar"></i></div><button id="vspd" onclick="vSpeed()">ゆっくり</button></div>
+<div class="vttl" id="vttl"></div><div id="vstage"></div><div id="vsub"></div>
+<div class="vctl"><button onclick="vPrev()">⏮ まえ</button><button id="vplay" onclick="vToggle()">⏸</button><button onclick="vNext()">つぎ ⏭</button></div></div>
 <script>
 // ====== 保存 ======
 const KEY='molDojo_v2';
@@ -522,14 +573,15 @@ function dict(back){let h=`<button class="back" onclick="${back?`stageMenu(${bac
 function stageMenu(id){R=null;const s=STAGES.find(x=>x.id===id),g=sg(id);
  app.innerHTML=`<button class="back" onclick="home()">← もどる</button>
  <div class="card" style="text-align:center"><div class="big">${s.ic}</div><b style="font-size:22px">${s.id}. ${s.t}</b><br><small>${s.s}</small><div class="stars" style="font-size:22px">${starsOf(id)}</div></div>
- <button class="btn b1" onclick="learn(${id},0)">📖 わかる ${g.learn?'✔':''}<br><small style="color:#fff">説明カード（2〜3分）</small></button>
+ <button class="btn vbtn" onclick="openVideo(lessonVideo(${id}))">🎬 動画で見る ${g.video?'✔':''}<br><small style="color:#fff">先生が声で説明（字幕つき・${s.cards.length+2}場面）</small></button>
+ <button class="btn b1" onclick="learn(${id},0)">📖 わかる ${g.learn?'✔':''}<br><small style="color:#fff">説明カードを自分で読む（2〜3分）</small></button>
  <button class="btn b2" onclick="startGuided(${id})">👆 いっしょに解く ${g.guided?'✔':''}<br><small style="color:#fff">タップで1ステップずつ（3問）</small></button>
  <button class="btn b3" onclick="startSolo(${id})">✏️ ひとりで解く ${g.solo?'✔':''}<br><small style="color:#fff">5問・4問正解で⭐</small></button>
  <button class="btn b4" onclick="why(${id},0)">🤔 なぜ？クイズ ${g.why?'🏅':''}<br><small style="color:#fff">友だちに説明できるかな</small></button>
  <button class="btn b6" onclick="dict(${id})">📘 ことば辞典</button>`;scrollTo(0,0)}
 function learn(id,i){const s=STAGES.find(x=>x.id===id),n=s.cards.length;
  let dots='';for(let k=0;k<n;k++)dots+=`<i class="${k<=i?'on':''}"></i>`;
- app.innerHTML=`<button class="back" onclick="stageMenu(${id})">← ${s.t}</button><div class="dots">${dots}</div>
+ app.innerHTML=`<button class="back" onclick="stageMenu(${id})">← ${s.t}</button><button class="btn vbtn" style="padding:8px;font-size:16px" onclick="openVideo(lessonVideo(${id}),${i+1})">🎬 このカードから動画で見る</button><div class="dots">${dots}</div>
  <div class="card" style="font-size:19px;min-height:300px">${s.cards[i]}</div>
  <div class="row">${i>0?`<button class="btn bg" style="flex:1" onclick="learn(${id},${i-1})">← まえ</button>`:''}
  ${i<n-1?`<button class="btn b1" style="flex:2" onclick="learn(${id},${i+1})">つぎ →</button>`:`<button class="btn b3" style="flex:2" onclick="learnDone(${id})">わかった！⭐</button>`}</div>`;scrollTo(0,0)}
@@ -544,7 +596,7 @@ function renderGuided(){const p=R.list[R.i],step=p.steps[R.si];
  R.done.forEach(d=>h+=`<div class="done">✔ ${d}</div>`);
  h+=`<div class="card"><div style="font-weight:bold;margin-bottom:4px">${step.ask}</div>`;
  step.ch.forEach((c,k)=>h+=`<button class="ch" id="c${k}" onclick="gPick(${k})">${c}</button>`);
- h+=`<div id="fb"></div></div>`;app.innerHTML=h}
+ h+=`<div id="fb"></div></div><button class="btn vbtn" style="font-size:16px" onclick="openVideo(probVideo(R.list[R.i]))">🎬 この問題の解き方を動画で見る</button>`;app.innerHTML=h}
 function gPick(k){const p=R.list[R.i],step=p.steps[R.si],c=step.ch[k],el=document.getElementById('c'+k);
  if(c===step.ok){el.classList.add('ok');document.querySelectorAll('.ch').forEach(b=>b.onclick=null);addXP(3);
   document.getElementById('fb').innerHTML=`<div class="ok-msg">⭕ ${pick(['正解！','いいね！','そのとおり！'])} ${step.ex?'<br>'+step.ex:''}</div><button class="btn b2" onclick="gNext()">つぎへ →</button>`;
@@ -553,6 +605,7 @@ function gNext(){const p=R.list[R.i];R.done.push(p.steps[R.si].ask.replace(/<br>
  if(R.si<p.steps.length)return renderGuided();
  addXP(10);app.innerHTML=`<div class="card"><div class="q">${p.q}</div><div class="ok-msg" style="font-size:19px">🎉 解けた！<br>${p.sol}</div></div>
  <div class="mascot"><div class="face">${FACE}</div><div class="bubble">${pick(['ほら、ステップに分ければできる！','この流れをおぼえておこう！','キミ、才能あるかも…！'])}</div></div>
+ <button class="btn vbtn" onclick="openVideo(probVideo(R.list[R.i]))">🎬 動画でふりかえる</button>
  <button class="btn b2" onclick="gAfter()">${R.i<R.list.length-1?'つぎの問題 →':'おわり！'}</button>`;confetti()}
 function gAfter(){R.i++;R.si=0;R.done=[];if(R.i<R.list.length)return renderGuided();
  if(R.id&&!R.print){const g=sg(R.id);if(!g.guided){g.guided=1;addXP(20)}save();
@@ -573,7 +626,7 @@ function renderSolo(){const p=R.list[R.i];
   R.cc=c;h+=`<small>えらんでね</small>`;c.forEach((x,k)=>h+=`<button class="ch" id="c${k}" onclick="sPick(${k})">${x}</button>`)}
  else if(p.ans.t==='sci'){h+=`<div class="sci"><input class="sm" id="m" inputmode="decimal" placeholder="1.2"> × 10<sup><input class="sm" id="e" inputmode="numeric" placeholder="24" style="width:70px;font-size:20px"></sup> ${p.ans.u}</div><button class="btn b3" onclick="sCheck()">こたえる</button>`}
  else{h+=`<div class="row"><input class="num" id="a" inputmode="decimal" placeholder="答えの数字"><b style="font-size:20px;white-space:nowrap">${p.ans.u}</b></div><button class="btn b3" onclick="sCheck()">こたえる</button>`}
- h+=`<div id="hints"></div><div id="fb"></div>${R.cm?'':'<button class="btn bg" onclick="sHint()">💡 ヒント</button>'}</div>`;app.innerHTML=h;
+ h+=`<div id="hints"></div><div id="fb"></div>${R.cm?'':'<button class="btn bg" onclick="sHint()">💡 ヒント</button>'}<button class="btn vbtn" style="font-size:15px" onclick="openVideo(probVideo(R.list[R.i]))">🎬 解き方を動画で見る（答えも出るよ）</button></div>`;app.innerHTML=h;
  for(let k=0;k<R.hint;k++)showHint(k)}
 function showHint(k){const p=R.list[R.i],s=p.steps[k];if(!s)return;document.getElementById('hints').innerHTML+=`<div class="ex">💡 ${s.ask.replace(/<br>/g,' ')}<br>→ <b>${s.ok}</b>${s.ex?'<br><small>'+s.ex+'</small>':''}</div>`}
 function sHint(){const p=R.list[R.i];if(R.hint<p.steps.length-1){showHint(R.hint);R.hint++}else{document.getElementById('hints').innerHTML+=`<div class="ex">あとは最後の1つだけ！がんばれ💪</div>`}}
@@ -586,11 +639,12 @@ function sCheck(){const p=R.list[R.i];let ok=false,empty=false;
 function sPick(k){const p=R.list[R.i],c=R.cc[k],good=goodStr(p);document.getElementById('c'+k).classList.add(c===good?'ok':'ng');judge(c===good)}
 function judge(ok){const p=R.list[R.i];R.tries++;
  if(ok){R.ok++;R.combo++;ST.correct++;addXP(R.tries===1?20:10);if(p.pid!==undefined)ST.print[p.pid]=1;save();
-  document.getElementById('ansArea').innerHTML=`<div class="ok-msg" style="font-size:20px">⭕ ${pick(PRAISE)}${R.combo>=3?'<br><span class="combo">🔥'+R.combo+'連続正解！</span>':''}<br><span style="font-size:17px">${p.sol}</span></div><button class="btn b3" onclick="sNext()">つぎへ →</button>`;if(R.combo>=3||R.tries===1)confetti();return}
+  document.getElementById('ansArea').innerHTML=`<div class="ok-msg" style="font-size:20px">⭕ ${pick(PRAISE)}${R.combo>=3?'<br><span class="combo">🔥'+R.combo+'連続正解！</span>':''}<br><span style="font-size:17px">${p.sol}</span></div><button class="btn b3" onclick="sNext()">つぎへ →</button><button class="btn vbtn" style="font-size:16px" onclick="openVideo(probVideo(R.list[R.i]))">🎬 解説動画でたしかめる</button>`;if(R.combo>=3||R.tries===1)confetti();return}
  R.combo=0;const last=p.ans.t==='ch'?2:3;
  if(R.tries<last){if(R.tries===1){R.hint=Math.max(R.hint,1);renderSolo();document.getElementById('fb').innerHTML=`<div class="ng-msg">🤔 ${pick(OSHII)}<br>ヒントを1つ出したよ👆</div>`;return}
   R.cm=true;R.hint=Math.max(R.hint,p.steps.length-1);renderSolo();document.getElementById('fb').innerHTML=`<div class="ng-msg">えらぶ問題にしたよ！ヒントを見ながらえらんでみよう</div>`;return}
  document.getElementById('ansArea').innerHTML=`<div class="ng-msg">今回は答えを見て覚えよう。これも立派な勉強！</div><div class="ex"><b>解き方</b><br>${p.steps.map((s,i)=>`${i+1}. ${s.ask.replace(/<br>/g,' ')} → <b>${s.ok}</b>`).join('<br>')}<br><br>${p.sol}</div>
+ <button class="btn vbtn" onclick="openVideo(probVideo(R.list[R.i]))">🎬 解説動画を見る</button>
  <button class="btn b2" onclick="retrySimilar()">👆 にた問題を「いっしょに」解く</button><button class="btn bg" onclick="sNext()">つぎへ →</button>`}
 function retrySimilar(){const saved=R;const prob=saved.gen?saved.gen():saved.list[saved.i];
  R={mode:'g',id:0,list:[prob],i:0,si:0,done:[],print:1,back:()=>{R=saved;sNext()}};renderGuided()}
@@ -618,10 +672,143 @@ function whyDone(id){const g=sg(id);if(!g.why){g.why=1;addXP(20)}save();confetti
 function printList(){R=null;let h=`<button class="back" onclick="home()">← もどる</button><h1>📄 プリントの問題</h1>
  <div class="mascot"><div class="face">${FACE}</div><div class="bubble">学校のプリントと <b>同じ問題</b> だよ。<br>むずかしかったら「👆」でいっしょに解こう。<br><small>先に、その番号のステージをやると楽！</small></div></div>`;
  PRINT.forEach((sec,si)=>{h+=`<div class="card" style="padding:6px 4px"><div style="padding:6px 12px;font-weight:bold">${sec.t} <small>→ ステージ${sec.st}</small></div>`;
-  sec.it.forEach((f,ii)=>{const id=si+'-'+ii,d=ST.print[id];h+=`<div class="pitem"><span onclick="printSolo(${si},${ii})" style="flex:1">${d?'✅':'⬜'} (${ii+1}) ${f().q.replace(/<br>.*$/,'').replace(/<[^>]+>/g,'').slice(0,34)}…</span><button class="ch" style="width:auto;margin:0 0 0 6px;padding:4px 10px;font-size:15px" onclick="printGuided(${si},${ii})">👆</button></div>`});h+='</div>'});
+  sec.it.forEach((f,ii)=>{const id=si+'-'+ii,d=ST.print[id];h+=`<div class="pitem"><span onclick="printSolo(${si},${ii})" style="flex:1">${d?'✅':'⬜'} (${ii+1}) ${f().q.replace(/<br>.*$/,'').replace(/<[^>]+>/g,'').slice(0,34)}…</span><button class="ch" style="width:auto;margin:0 0 0 6px;padding:4px 10px;font-size:15px" onclick="printGuided(${si},${ii})">👆</button><button class="ch" style="width:auto;margin:0 0 0 4px;padding:4px 10px;font-size:15px" onclick="openVideo(probVideo(PRINT[${si}].it[${ii}]()))">🎬</button></div>`});h+='</div>'});
  app.innerHTML=h;scrollTo(0,0)}
 function printSolo(si,ii){const p=PRINT[si].it[ii]();p.pid=si+'-'+ii;R={mode:'s',id:0,single:1,list:[p],i:0,ok:0,combo:0,back:printList,title:PRINT[si].t};newQ()}
 function printGuided(si,ii){const p=PRINT[si].it[ii]();R={mode:'g',id:PRINT[si].st,print:1,list:[p],i:0,si:0,done:[],back:printList};renderGuided()}
+// ====== 動画（読み上げ＋字幕＋動くイラスト） ======
+const ELY={He:'エイチイー',Na:'エヌエー',Mg:'エムジー',Al:'エーエル',Cl:'シーエル',Ca:'シーエー',Cu:'シーユー',H:'エイチ',C:'シー',N:'エヌ',O:'オー',S:'エス'};
+const NUMY={1:'ワン',2:'ツー',3:'スリー',4:'フォー',5:'ファイブ',6:'シックス',7:'セブン',8:'エイト',12:'トゥエルブ'};
+const SUPM={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'−'};
+function yomi(h){let s=String(h||'');
+ s=s.replace(/<div class="big">[\s\S]*?<\/div>/g,'').replace(/<\/td>/g,'、').replace(/<\/tr>/g,'。').replace(/<br\s*\/?>/g,'。');
+ s=s.replace(/<(?!\/?(sub|sup)\b)[^>]*>/g,'').replace(/<(sub|sup)[^>]*>/g,'<$1>');
+ s=s.replace(/[₀-₉]+/g,m=>'<sub>'+[...m].map(c=>c.charCodeAt(0)-0x2080).join('')+'</sub>');
+ s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'<sup>'+[...m].map(c=>SUPM[c]).join('')+'</sup>');
+ s=s.replace(/×\s*10<sup>([−-]?)(\d+)<\/sup>/g,(m,ng,d)=>'かける10の'+(ng?'マイナス':'')+d+'じょう');
+ s=s.replace(/10<sup>([−-]?)(\d+)<\/sup>/g,(m,ng,d)=>'10の'+(ng?'マイナス':'')+d+'じょう');
+ s=s.replace(/<sup>(\d?)([+−-])<\/sup>/g,(m,d,sg)=>(d?(NUMY[d]||d):'')+(sg==='+'?'プラス':'マイナス'));
+ s=s.replace(/\(\s*\)/g,'かっこ').replace(/\(\s*(?=[A-Z])/g,'かっこ ').replace(/\s*\)(?=\s*<sub>)/g,' かっことじ').replace(/([A-Za-z>])\s*\)/g,'$1 かっことじ');
+ s=s.replace(/(^|。)\s*→/g,'$1つまり、').replace(/→\s*(?=[×÷])/g,'、それを ').replace(/→/g,' から ');
+ s=s.replace(/LEGO/g,'レゴ').replace(/OK/g,'オーケー').replace(/Pa/g,'パスカル').replace(/℃/g,'ど').replace(/・(\d+)/g,'てん$1');
+ s=s.replace(/(He|Na|Mg|Al|Cl|Ca|Cu|H|C|N|O|S)(?:<sub>(\d+)<\/sub>)?/g,(m,e,d)=>ELY[e]+(d?(NUMY[d]||d):''));
+ s=s.replace(/\)<sub>(\d+)<\/sub>/g,(m,d)=>')'+(NUMY[d]||d)).replace(/<\/?(sub|sup)>/g,'');
+ s=s.replace(/g\/mol/g,'グラムパーモル').replace(/g\/L/g,'グラムパーリットル').replace(/L\/mol/g,'リットルパーモル').replace(/\/mol/g,'パーモル').replace(/mol/g,'モル').replace(/mL/g,'ミリリットル').replace(/mg/g,'ミリグラム');
+ s=s.replace(/(\d)\s*L(?![a-zA-Z])/g,'$1リットル').replace(/(\d)\s*g(?![a-zA-Z])/g,'$1グラム').replace(/\bL\b/g,'リットル').replace(/\bg\b/g,'グラム');
+ s=s.replace(/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/g,'$2ぶんの$1');
+ s=s.replace(/(^|[^\d\s])\s*[＋+]/g,'$1プラス').replace(/÷/g,'わる').replace(/×/g,'かける').replace(/[＋+]/g,'たす').replace(/[＝=]/g,'は').replace(/≒/g,'やく').replace(/→/g,'、').replace(/[⭕✔✖☆⭐]/g,'');
+ s=s.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu,'').replace(/&amp;/g,'と').replace(/&[a-z]+;/g,'');
+ s=s.replace(/[（(]/g,'、').replace(/[）)]/g,'、').replace(/…/g,'').replace(/(わる|かける)\s*\1/g,'$1').replace(/\s+/g,' ').replace(/[、。]\s*([、。])/g,'$1').replace(/^[、。\s]+/,'').trim();return s}
+function cap(h){let s=String(h||'').replace(/<div class="(big|hub|ill)[\s\S]*?<\/div>/g,'').replace(/<\/td>/g,' ').replace(/<\/tr>/g,'／').replace(/<br\s*\/?>/g,' ');
+ s=s.replace(/<(?!\/?(sub|sup|b)\b)[^>]*>/g,'').replace(/<(sub|sup|b)[^>]*>/g,'<$1>').replace(/\s+/g,' ').trim();return s}
+const strip=h=>String(h||'').replace(/<[^>]+>/g,'');
+// ---- イラスト
+const BALLC={H:['#fff','#333'],He:['#f8bbd0','#333'],C:['#455a64','#fff'],N:['#1e88e5','#fff'],O:['#e53935','#fff'],S:['#fdd835','#333'],Cl:['#43a047','#fff'],Na:['#8e24aa','#fff'],Mg:['#6d4c41','#fff'],Ca:['#90a4ae','#333'],Al:['#b0bec5','#333'],Cu:['#ff7043','#fff']};
+function illusPack(o){const n=o.n,ic=o.icon?`<div class="pi">${o.icon}</div>`:'';
+ if(!o.reveal)return`<div class="lg">📦 1パック（1mol）＝ <b>${o.per}</b></div><div class="ill"><div class="pk" style="animation-delay:.2s">${ic}<div class="pkf" style="height:100%"></div><span>${o.per}</span></div><div class="pk q" style="animation-delay:.6s">？</div></div>${o.total?`<div class="lg">持っている量：<b>${o.total}</b> は、何パックぶん？</div>`:''}`;
+ let h='',full=Math.floor(n+1e-9),fr=n-full,show=Math.min(full,8);
+ for(let i=0;i<show;i++)h+=`<div class="pk" style="animation-delay:${i*.3}s">${ic}<div class="pkf" style="height:100%"></div><span>${o.per}</span></div>`;
+ if(full>8)h+=`<div style="font-size:24px;align-self:center">…（全部で${full}個）</div>`;
+ if(fr>1e-6)h+=`<div class="pk" style="animation-delay:${show*.3}s">${ic}<div class="pkf" style="height:${Math.round(fr*100)}%"></div><span>${fmt(fr)}<br>パック</span></div>`;
+ return`<div class="lg">📦 1パック（1mol）＝ <b>${o.per}</b></div><div class="ill">${h}</div><div class="lg">${o.total?`<b>${o.total}</b> ＝ `:''}<b style="color:#e65100">${fmt(n)} パック ＝ ${fmt(n)} mol</b></div>`}
+function illusMol(o){const s=S[o.k];if(!s||!s.c)return`<div class="fbig pulse" style="margin:16px 0">${s?s.f:''}</div>`;
+ let h='',d=0;s.c.forEach(([e,c])=>{for(let i=0;i<c;i++){const col=BALLC[e]||['#ccc','#333'],hi=o.hi===e;
+  h+=`<div class="ball${hi?' hi':''}" style="background:${col[0]};color:${col[1]};animation-delay:${(d++)*.18}s">${e}${hi?`<span class="bn">${i+1}</span>`:''}${o.w?`<span class="bw">${ews(e)}</span>`:''}</div>`}});
+ return`<div class="fbig">${s.f}</div><div class="balls">${h}</div>${o.hi?`<div class="lg">1個の中に ${o.hi} が <b style="color:#e65100">${s.c.find(x=>x[0]===o.hi)[1]}個</b></div>`:''}${o.w?`<div class="lg">原子量を 全部たす ＝ <b style="color:#e65100">${fmt(s.M)}</b></div>`:''}`}
+function illusDens(o){return`<div class="ill" style="align-items:center"><div class="dbox">🎈 22.4 L<br>（1mol）<br>${o.M} g</div><div class="arrowR">➡</div><div class="dsm">1 L<br>${o.r?o.r+' g':'？g'}</div></div><div class="lg">22.4L で ${o.M}g → 1L だと ${o.M} ÷ 22.4</div>`}
+function illusAvg(o){const A=S[o.a],B=S[o.b],row=(n,sc,del)=>{let h='';const k=Math.min(Math.ceil(n),6);for(let i=0;i<k;i++)h+=`<span style="animation-delay:${del+i*.15}s">🧑<b>${sc}点</b></span>`;return h};
+ return`<div class="lg">テストの平均点と同じ！</div><div class="ppl">${row(o.an,dM(A),0)}</div><div class="lg">${A.n}（${dM(A)}点）が ${fmt(o.an)}人</div><div class="ppl">${row(o.bn,dM(B),0.8)}</div><div class="lg">${B.n}（${dM(B)}点）が ${fmt(o.bn)}人</div>`}
+function illusRoute(o){const cls=k=>o.from===k?'b from':o.to===k?'b to':'b';
+ return`<div class="route"><div></div><div class="${cls('g')}">⚖️ 重さ g</div><div></div><div class="${cls('個')}">🔢 粒の数</div><div class="c pulse">mol</div><div class="${cls('L')}">🎈 気体 L</div></div><div class="lg">① ${o.from} → mol（わる）　② mol → ${o.to}（かける）</div>`}
+function illus(p,reveal){const z=p&&p.vz;if(!z)return`<div style="text-align:center;font-size:54px" class="bob">🐹</div>`;
+ if(z.t==='pack')return illusPack(Object.assign({},z,{reveal}));
+ if(z.t==='mol')return illusMol(z);if(z.t==='dens')return illusDens(Object.assign({},z,{r:reveal&&z.r}));
+ if(z.t==='avg')return illusAvg(z);if(z.t==='route')return illusRoute(z);return''}
+// ---- 問題に絵の情報をつける
+const _w=(fn,f)=>function(){const p=fn.apply(null,arguments);try{p.vz=f(p,...arguments)}catch(e){}return p};
+gToMol=_w(gToMol,(p,sk,ms)=>({t:'pack',per:dM(S[sk])+' g',n:p.ans.v,total:ms+' g'}));
+molToG=_w(molToG,(p,sk)=>({t:'pack',per:dM(S[sk])+' g',n:p.ans.v/S[sk].M,total:fmt(p.ans.v)+' g'}));
+LToMol=_w(LToMol,(p,sk,vs,mL)=>({t:'pack',per:'22.4 L',icon:'🎈',n:p.ans.v,total:vs+(mL?' mL':' L')}));
+molToL=_w(molToL,(p,sk,n)=>({t:'pack',per:'22.4 L',icon:'🎈',n:n,total:fmt(22.4*n)+' L'}));
+countToMol=_w(countToMol,(p,sk,v)=>({t:'pack',per:'6.0×10<sup>23</sup>個',n:p.ans.v,total:sci(v)+'個'}));
+molToCount=_w(molToCount,(p,sk,n)=>({t:'pack',per:'6.0×10<sup>23</sup>個',n:n,total:sci(n*6e23)+'個'}));
+const partZ=(p,pk)=>{const P=PARTS[pk],e=pk.split('-')[1];return{t:'mol',k:P.s,hi:ELY[e]?e:null}};
+partMol=_w(partMol,partZ);partCount=_w(partCount,partZ);atom=_w(atom,partZ);
+mw=_w(mw,(p,k)=>({t:'mol',k,w:1}));
+dens=_w(dens,(p,M)=>({t:'dens',M,r:p.ans.v.toFixed(2)}));MfromD=_w(MfromD,(p,ds)=>({t:'dens',M:'？',r:ds}));
+avg=_w(avg,(p,a,an,x,b,bn)=>({t:'avg',a,an,b,bn}));
+const RT={countToG:['個','g'],gToCount:['g','個'],countToL:['個','L'],LToCount:['L','個'],gToL:['g','L'],LToG:['L','g']};
+countToG=_w(countToG,()=>({t:'route',from:'個',to:'g'}));gToCount=_w(gToCount,()=>({t:'route',from:'g',to:'個'}));
+countToL=_w(countToL,()=>({t:'route',from:'個',to:'L'}));LToCount=_w(LToCount,()=>({t:'route',from:'L',to:'個'}));
+gToL=_w(gToL,()=>({t:'route',from:'g',to:'L'}));LToG=_w(LToG,()=>({t:'route',from:'L',to:'g'}));
+// ---- 動画の台本
+function probVideo(p){const sc=[];const qs=`<div class="bq" style="font-size:15px">📝 ${p.q}</div>`;
+ sc.push({vis:`<div style="text-align:center"><span class="bob" style="font-size:44px">🐹</span></div><div class="board"><div class="bq">📝 ${p.q}</div></div><div class="va" data-at="1">${illus(p,false)}</div>`,
+  lines:[{t:'この問題を、いっしょに解いていこう！',r:'この問題を、いっしょに 解いていこう。'},{t:p.q,r:yomi(p.q)}]});
+ p.steps.forEach((s,i)=>{const prev=p.steps.slice(Math.max(0,i-2),i).map(x=>`<div class="bd">✔ ${x.ask.replace(/<br>[\s\S]*$/,'')} → <b>${x.ok}</b></div>`).join('');
+  const lines=[{t:`ステップ${i+1}：${s.ask}`,r:`ステップ${i+1}。`+yomi(s.ask)},{t:'👉 '+s.ok,r:'こたえは、'+yomi(s.ok)+'。'}];if(s.ex)lines.push({t:'💡 '+s.ex,r:yomi(s.ex)});
+  sc.push({vis:`<div class="board">${qs}${i>2?`<div class="bd">…（ステップ1〜${i-2}は できた）</div>`:''}${prev}<div class="bs"><b>ステップ${i+1}</b>　${s.ask}<div class="va ba" data-at="1">${s.ok}</div>${s.ex?`<div class="va bx" data-at="2">💡 ${s.ex}</div>`:''}</div></div>`,lines})});
+ sc.push({vis:`<div class="board">${qs}<div class="bigans">${goodStr(p)}</div><div class="bs">${p.sol}</div></div><div class="va" data-at="0">${illus(p,true)}</div><div class="va" data-at="1" style="text-align:center;font-size:44px">🎉<span class="bob">🐹</span>🎉</div>`,
+  lines:[{t:p.sol,r:'まとめると、'+yomi(p.sol)+'。'},{t:'できたね！',r:'これで、この問題は かんぺき。よく がんばったね！'}]});
+ return{title:'🎬 解説：'+strip(p.q).slice(0,30),scenes:sc}}
+const ANIM={
+ '1-0':`<div class="ill">${['🧱','🧱','🧱'].map((e,i)=>`<span class="bob" style="font-size:46px;animation-delay:${i*.25}s">${e}</span>`).join('')}</div>`,
+ '1-2':()=>illusMol({k:'H2O'}),'1-3':()=>illusMol({k:'H2O',hi:'H'}),'1-4':()=>illusMol({k:'CO2',hi:'O'}),
+ '2-2':()=>illusMol({k:'H2O',w:1}),'2-3':()=>illusMol({k:'H2O',w:1}),'2-4':()=>illusMol({k:'CO2',w:1}),
+ '3-0':()=>illusPack({per:'12本',icon:'✏️',n:3,reveal:true}),'3-2':()=>illusPack({per:'6.0×10<sup>23</sup>個',n:3,reveal:true}),'3-5':()=>illusMol({k:'H2O',w:1}),
+ '4-0':()=>illusPack({per:'12本',icon:'✏️',n:3,reveal:true}),'4-1':()=>illusPack({per:'6.0×10<sup>23</sup>個',n:0.5,reveal:true,total:'3.0×10<sup>23</sup>個'}),
+ '5-0':()=>`<div style="text-align:center;font-size:46px" class="bob">🚲</div>`+illusMol({k:'H2',hi:'H'}),'5-1':()=>illusMol({k:'NH3',hi:'H'}),
+ '6-0':()=>illusPack({per:'100g',icon:'🍙',n:3,reveal:true}),'6-3':()=>illusPack({per:'12 g',n:0.5,reveal:true,total:'6.0 g'}),
+ '7-0':()=>illusPack({per:'100g',icon:'🍙',n:3,reveal:true}),'7-1':()=>illusPack({per:'2.0 g',n:2,reveal:true}),
+ '8-1':()=>illusMol({k:'H2O',hi:'H'}),
+ '9-0':`<div class="ill"><div class="dbox"><span class="bob" style="font-size:40px">🎈</span><br>22.4 L ＝ 1mol</div></div>`,
+ '9-1':`<div class="gasbox">${[0,1,2,3,4,5,6].map(i=>`<i style="left:${10+i*25}px;top:${10+(i%3)*40}px;animation-duration:${2.2+i*.4}s;animation-delay:-${i*.7}s"></i>`).join('')}</div>`,
+ '9-2':()=>illusPack({per:'22.4 L',icon:'🎈',n:0.5,reveal:true,total:'11.2 L'}),
+ '10-0':()=>illusDens({M:28,r:'1.25'}),'10-3':()=>illusAvg({a:'H2',an:3,b:'N2',bn:1}),'10-4':()=>illusAvg({a:'CH4',an:4,b:'N2',bn:1}),
+ '11-0':()=>illusRoute({from:'個',to:'g'}),'12-0':()=>illusRoute({from:'g',to:'L'}),'12-1':()=>illusRoute({from:'g',to:'L'}),'12-2':()=>illusRoute({from:'L',to:'個'})};
+function lessonVideo(id){const s=STAGES.find(x=>x.id===id),sc=[];
+ sc.push({vis:`<div style="text-align:center;margin-top:20px"><div class="bob" style="font-size:72px">🐹</div><div style="font-size:15px;color:#e53935;font-weight:bold">モルモット先生の 解説動画</div><div style="font-size:26px;font-weight:bold;margin:10px 0">${s.ic} ${s.id}. ${s.t}</div><div class="va" data-at="1">${s.s}</div></div>`,
+  lines:[{t:'モルモット先生の 解説動画！',r:'モルモット先生の、かいせつ動画だよ。'},{t:`きょうのテーマは「${s.t}」`,r:'きょうのテーマは、'+yomi(s.t)+'。'+yomi(s.s)+'。'}]});
+ s.cards.forEach((c,ci)=>{const parts=c.split(/<br>\s*<br>/);let an=ANIM[s.id+'-'+ci];if(typeof an==='function')an=an();
+  const items=[],lines=[];parts.forEach(pt=>{const r=yomi(pt);items.push({pt,at:lines.length});if(r.replace(/[、。\s]/g,'').length){lines.push({t:cap(pt)||'…',r})}});
+  if(!lines.length)lines.push({t:'',r:'。'});
+  const last=lines.length-1;let vis=an?`<div class="va" data-at="0">${an}</div>`:'';
+  items.forEach(o=>vis+=`<div class="va" data-at="${Math.min(o.at,last)}">${o.pt}</div>`);sc.push({vis,lines})});
+ sc.push({vis:`<div style="text-align:center;margin-top:20px"><div style="font-size:54px">🎉<span class="bob">🐹</span>🎉</div><div style="font-size:22px;font-weight:bold;margin:10px 0">さいごまで見たね！</div><div class="va" data-at="1">つぎは <b>👆 いっしょに解く</b> に<br>チャレンジしよう！</div></div>`,
+  lines:[{t:'さいごまで見たね！すごい！',r:'さいごまで 見たね。すごい！'},{t:'つぎは「👆 いっしょに解く」にチャレンジしよう！',r:'つぎは、いっしょに解く に チャレンジしよう。わからなくなったら、何回でも この動画を 見なおしてね。'}]});
+ return{title:`🎬 ${s.id}. ${s.t}`,scenes:sc,stage:id}}
+// ---- プレーヤー
+const SPD=[['ゆっくり',0.8],['ふつう',1.0],['はやい',1.2]];
+const V={v:null,si:0,li:0,play:false,tm:null,gen:0,ended:false};
+let JAV=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));JAV=vs.find(v=>/Kyoko|O-ren|Otoya|Nanami|Haruka|Ayumi/i.test(v.name))||vs[0]||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+const vEl=id=>document.getElementById(id);
+function spd(){return SPD[ST.spd||0]}
+function openVideo(v,start){V.v=v;V.si=start||0;V.li=0;V.ended=false;vEl('vid').style.display='flex';vEl('vttl').textContent=v.title;vEl('vspd').textContent='🐢 '+spd()[0];if(ST.spd)vEl('vspd').textContent=(ST.spd===2?'🐇 ':'🚶 ')+spd()[0];
+ vScene();V.play=true;vEl('vplay').textContent='⏸';addXP(2);vSay()}
+function vScene(){const sc=V.v.scenes[V.si];vEl('vstage').innerHTML=sc.vis;vEl('vstage').scrollTop=0;vEl('vbar').style.width=((V.si+1)/V.v.scenes.length*100)+'%';vReveal()}
+function vReveal(){const st_=vEl('vstage');st_.querySelectorAll('.va').forEach(e=>e.classList.toggle('on',+e.dataset.at<=V.li));
+ const cur=[...st_.querySelectorAll('.va')].filter(e=>+e.dataset.at===V.li).pop();if(cur&&cur.scrollIntoView)try{cur.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+function vStop(){V.gen++;clearTimeout(V.tm);try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}}
+function vSay(){const g=++V.gen;clearTimeout(V.tm);const ln=V.v.scenes[V.si].lines[V.li];vEl('vsub').innerHTML='<div>'+ln.t+'</div>';vReveal();
+ const rate=spd()[1],est=Math.max(1500,ln.r.length*200/rate),t0=Date.now();
+ const done=()=>{if(g!==V.gen||!V.play)return;const left=est*0.55-(Date.now()-t0);if(left>0){V.tm=setTimeout(()=>{if(g===V.gen&&V.play)vAdv()},left)}else vAdv()};
+ let spoke=false;
+ if('speechSynthesis' in window&&window.SpeechSynthesisUtterance){try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(ln.r);u.lang='ja-JP';if(JAV)u.voice=JAV;u.rate=rate;u.pitch=1.05;u.onend=done;u.onerror=done;V.u=u;speechSynthesis.speak(u);spoke=true;
+  V.tm=setTimeout(()=>{if(g===V.gen&&V.play)vAdv()},est*2.5+2500)}catch(e){spoke=false}}
+ if(!spoke)V.tm=setTimeout(()=>{if(g===V.gen&&V.play)vAdv()},est)}
+function vAdv(){const sc=V.v.scenes[V.si];if(V.li<sc.lines.length-1){V.li++;vSay()}else if(V.si<V.v.scenes.length-1){V.si++;V.li=0;vScene();vSay()}else vEnd()}
+function vEnd(){V.play=false;V.ended=true;vStop();vEl('vplay').textContent='↻';vEl('vsub').innerHTML='<div>🎉 おわり！<br><small style="color:#ccc">もう一回見るなら ↻ 、もどるなら ✖</small></div>'}
+function vToggle(){if(V.play){V.play=false;vStop();vEl('vplay').textContent='▶';return}
+ if(V.ended){V.si=0;V.li=0;V.ended=false;vScene()}V.play=true;vEl('vplay').textContent='⏸';vSay()}
+function vJump(d){vStop();V.si=Math.max(0,Math.min(V.v.scenes.length-1,V.si+d));V.li=0;V.ended=false;vScene();
+ if(V.play)vSay();else{vEl('vsub').innerHTML='<div>'+V.v.scenes[V.si].lines[0].t+'</div>';vEl('vplay').textContent='▶'}}
+function vPrev(){vJump(V.li>0&&V.play?0:-1)}
+function vNext(){vJump(1)}
+function vSpeed(){ST.spd=((ST.spd||0)+1)%3;save();vEl('vspd').textContent=['🐢 ','🚶 ','🐇 '][ST.spd]+spd()[0];if(V.play){V.li=V.li;vSay()}}
+function vClose(){V.play=false;vStop();vEl('vid').style.display='none';if(V.v&&V.v.stage&&!sg(V.v.stage).video){sg(V.v.stage).video=1;save()}}
 // ====== 計算メモ（指で筆算） ======
 const MEMO={strokes:[],tool:'pen',forP:null,open:false,big:false,cur:null};
 const mcv=document.getElementById('memoCv'),mbtn=document.getElementById('memoBtn'),msheet=document.getElementById('memo');
